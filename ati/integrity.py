@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Autor del proyecto
+# SPDX-License-Identifier: EUPL-1.2 OR AGPL-3.0-only
 """Hashing SHA-256, copias de seguridad atómicas y detección de duplicados/conflictos."""
 
 from __future__ import annotations

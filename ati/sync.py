@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Autor del proyecto
+# SPDX-License-Identifier: EUPL-1.2 OR AGPL-3.0-only
 """Sincronización al arranque del catálogo desde fuentes fiables y verificación de hashes."""
 
 from __future__ import annotations
@@ -35,8 +37,7 @@ class TrustedSource:
 
 def load_trusted_sources(catalog_dir: Path | None = None) -> tuple[str, list[TrustedSource]]:
     """Carga el registro de fuentes fiables desde catalog/sources.json."""
-    base = catalog_dir or DEFAULT_CATALOG_DIR
-    path = base / SOURCES_FILENAME
+    path = (catalog_dir or DEFAULT_CATALOG_DIR) / SOURCES_FILENAME
     if not path.is_file():
         return "https://github.com/Ydalgo/InstalaSkill", []
     try:
@@ -44,21 +45,19 @@ def load_trusted_sources(catalog_dir: Path | None = None) -> tuple[str, list[Tru
     except (OSError, json.JSONDecodeError):
         return "https://github.com/Ydalgo/InstalaSkill", []
     official_repo = str(raw.get("official_repo", "https://github.com/Ydalgo/InstalaSkill"))
-    sources: list[TrustedSource] = []
-    for entry in raw.get("sources", []):
-        if not isinstance(entry, dict) or "id" not in entry or "url" not in entry:
-            continue
-        sources.append(
-            TrustedSource(
-                id=str(entry["id"]),
-                name=str(entry.get("name", entry["id"])),
-                url=str(entry["url"]),
-                catalog_url=entry.get("catalog_url"),
-                trust_level=str(entry.get("trust_level", "alta")),
-                focus=str(entry.get("focus", "")),
-                enabled=bool(entry.get("enabled", True)),
-            )
+    sources = [
+        TrustedSource(
+            id=str(entry["id"]),
+            name=str(entry.get("name", entry["id"])),
+            url=str(entry["url"]),
+            catalog_url=entry.get("catalog_url"),
+            trust_level=str(entry.get("trust_level", "alta")),
+            focus=str(entry.get("focus", "")),
+            enabled=bool(entry.get("enabled", True)),
         )
+        for entry in raw.get("sources", [])
+        if isinstance(entry, dict) and "id" in entry and "url" in entry
+    ]
     return official_repo, sources
 
 
@@ -74,6 +73,32 @@ def _default_fetch_json(url: str, timeout: float = 4.0) -> dict[str, Any]:
     return data
 
 
+def _check_single_manifest_entry(catalog: Catalog, entry: dict[str, Any]) -> dict[str, Any]:
+    tid = str(entry.get("tool_id", ""))
+    path = Path(str(entry.get("path", "")))
+    expected = str(entry.get("sha256", ""))
+    installed_version = str(entry.get("version", ""))
+    catalog_tool = catalog.tools.get(tid)
+    latest_version = catalog_tool.pinned_version if catalog_tool else installed_version
+    update_available = bool(catalog_tool and installed_version != latest_version)
+    if not path.is_file():
+        status, detail = "missing", "Archivo ausente; requiere reinstalación."
+    elif sha256_file(path) == expected:
+        status, detail = "match", "Hash SHA-256 intacto."
+    else:
+        status = "hash_changed"
+        detail = f"El archivo cambió respecto al manifiesto (esperado {expected[:10]}...)."
+    return {
+        "tool_id": tid,
+        "path": str(path),
+        "hash_status": status,
+        "installed_version": installed_version,
+        "catalog_version": latest_version,
+        "update_available": update_available,
+        "detail": detail,
+    }
+
+
 def verify_installed_hashes(
     catalog: Catalog,
     *,
@@ -82,59 +107,49 @@ def verify_installed_hashes(
     home: Path | None = None,
 ) -> list[dict[str, Any]]:
     """Comprueba si cada herramienta ya instalada conserva exactamente su hash SHA-256."""
-    root = target_root if target_root is not None else Path.cwd()
-    manifest_file = manifest_path_for(scope, root, home=home)
+    manifest_file = manifest_path_for(scope, target_root or Path.cwd(), home=home)
     if not manifest_file.is_file():
         return []
     manifest = load_manifest(manifest_file)
-    results: list[dict[str, Any]] = []
-    for entry in manifest.get("entries", []):
-        if not isinstance(entry, dict):
-            continue
-        tid = str(entry.get("tool_id", ""))
-        path = Path(str(entry.get("path", "")))
-        expected = str(entry.get("sha256", ""))
-        installed_version = str(entry.get("version", ""))
-        catalog_tool = catalog.tools.get(tid)
-        latest_version = catalog_tool.pinned_version if catalog_tool else installed_version
-        update_available = bool(catalog_tool and installed_version != latest_version)
+    return [
+        _check_single_manifest_entry(catalog, entry)
+        for entry in manifest.get("entries", [])
+        if isinstance(entry, dict)
+    ]
 
-        if not path.is_file():
-            results.append(
-                {
-                    "tool_id": tid,
-                    "path": str(path),
-                    "hash_status": "missing",
-                    "installed_version": installed_version,
-                    "catalog_version": latest_version,
-                    "update_available": update_available,
-                    "detail": "Archivo ausente; requiere reinstalación.",
-                }
-            )
-            continue
 
-        actual = sha256_file(path)
-        if actual == expected:
-            hash_status = "match"
-            detail = "Hash SHA-256 intacto."
-        else:
-            hash_status = "hash_changed"
-            detail = (
-                f"El archivo cambió respecto al manifiesto "
-                f"(esperado {expected[:10]}..., actual {actual[:10]}...)."
-            )
-        results.append(
-            {
-                "tool_id": tid,
-                "path": str(path),
-                "hash_status": hash_status,
-                "installed_version": installed_version,
-                "catalog_version": latest_version,
-                "update_available": update_available,
-                "detail": detail,
-            }
-        )
-    return results
+def _inspect_remote_sources(
+    catalog: Catalog,
+    sources: list[TrustedSource],
+    fetch_fn: Callable[[str], dict[str, Any]],
+) -> tuple[str, str | None, list[str], list[str], list[str]]:
+    new_tools: list[str] = []
+    updated_tools: list[str] = []
+    errors: list[str] = []
+    for src in sources:
+        if not src.enabled or not src.catalog_url:
+            continue
+        try:
+            data = fetch_fn(src.catalog_url)
+        except (OSError, ValueError, urllib.error.URLError) as exc:
+            errors.append(f"{src.name}: {exc}")
+            continue
+        tools_list = data.get("tools")
+        if not isinstance(tools_list, list):
+            errors.append(f"{src.name}: formato sin lista 'tools'.")
+            continue
+        for item in tools_list:
+            if not isinstance(item, dict) or "id" not in item:
+                continue
+            tid = str(item["id"])
+            r_ver = str(item.get("pinned_version", ""))
+            if tid not in catalog.tools:
+                new_tools.append(tid)
+            elif r_ver and r_ver != catalog.tools[tid].pinned_version:
+                updated_tools.append(tid)
+        status = "updates_available" if (new_tools or updated_tools) else "up_to_date"
+        return status, str(data.get("version", "")), new_tools, updated_tools, errors
+    return "offline", None, new_tools, updated_tools, errors
 
 
 def check_catalog_updates(
@@ -148,59 +163,27 @@ def check_catalog_updates(
 ) -> dict[str, Any]:
     """Verifica fuentes remotas fiables (sin bloquear offline) y hashes locales instalados."""
     official_repo, sources = load_trusted_sources(catalog.catalog_dir)
-    remote_status = "skipped"
-    remote_version: str | None = None
-    remote_new_tools: list[str] = []
-    remote_updated_tools: list[str] = []
-    remote_errors: list[str] = []
-
     if check_remote:
-        remote_status = "offline"
-        for src in sources:
-            if not src.enabled or not src.catalog_url:
-                continue
-            try:
-                data = fetch_fn(src.catalog_url)
-            except (OSError, ValueError, urllib.error.URLError) as exc:
-                remote_errors.append(f"{src.name}: {exc}")
-                continue
-            tools_list = data.get("tools")
-            if not isinstance(tools_list, list):
-                remote_errors.append(f"{src.name}: formato sin lista 'tools'.")
-                continue
-            remote_status = "up_to_date"
-            remote_version = str(data.get("version", ""))
-            for item in tools_list:
-                if not isinstance(item, dict) or "id" not in item:
-                    continue
-                tid = str(item["id"])
-                r_ver = str(item.get("pinned_version", ""))
-                if tid not in catalog.tools:
-                    remote_new_tools.append(tid)
-                elif r_ver and r_ver != catalog.tools[tid].pinned_version:
-                    remote_updated_tools.append(tid)
-            if remote_new_tools or remote_updated_tools:
-                remote_status = "updates_available"
-            break
-
+        remote_status, remote_ver, new_t, upd_t, errors = _inspect_remote_sources(
+            catalog, sources, fetch_fn
+        )
+    else:
+        remote_status, remote_ver, new_t, upd_t, errors = "skipped", None, [], [], []
     hash_checks = verify_installed_hashes(catalog, scope=scope, target_root=target_root, home=home)
-    mismatch_count = sum(1 for h in hash_checks if h["hash_status"] != "match")
-    update_count = sum(1 for h in hash_checks if h["update_available"])
-
     return {
         "checked_at": utc_iso_now(),
         "official_repo": official_repo,
         "remote_status": remote_status,
-        "remote_version": remote_version,
-        "remote_new_tools": sorted(set(remote_new_tools)),
-        "remote_updated_tools": sorted(set(remote_updated_tools)),
-        "remote_errors": remote_errors,
+        "remote_version": remote_ver,
+        "remote_new_tools": sorted(set(new_t)),
+        "remote_updated_tools": sorted(set(upd_t)),
+        "remote_errors": errors,
         "trusted_sources": [s.to_dict() for s in sources],
         "installed_hash_checks": hash_checks,
         "summary": {
             "checked_files": len(hash_checks),
-            "hash_mismatches": mismatch_count,
-            "local_updates_available": update_count,
-            "remote_new_tools": len(set(remote_new_tools)),
+            "hash_mismatches": sum(1 for h in hash_checks if h["hash_status"] != "match"),
+            "local_updates_available": sum(1 for h in hash_checks if h["update_available"]),
+            "remote_new_tools": len(set(new_t)),
         },
     }

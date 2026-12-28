@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Autor del proyecto
+# SPDX-License-Identifier: EUPL-1.2 OR AGPL-3.0-only
 """Modelos de datos tipados para Agent Toolkit Installer (ATI)."""
 
 from __future__ import annotations

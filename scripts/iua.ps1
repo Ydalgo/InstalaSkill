@@ -13,7 +13,7 @@
 [CmdletBinding()]
 param(
     [Parameter(ValueFromRemainingArguments = $true)]
-    [string[]]$IuaArgs
+    [string[]]$IuaArgs = @()
 )
 
 Set-StrictMode -Version Latest
@@ -45,14 +45,15 @@ try {
         $env:PYTHONPATH = "$RepoRoot$([System.IO.Path]::PathSeparator)$PrevPythonPath"
     }
 
+    $HasArgs = ($null -ne $IuaArgs) -and (@($IuaArgs).Count -gt 0)
     if ($PythonExe -eq 'py') {
-        if ($IuaArgs.Count -eq 0) {
+        if (-not $HasArgs) {
             & py -3 -m ati web
         } else {
             & py -3 -m ati @IuaArgs
         }
     } else {
-        if ($IuaArgs.Count -eq 0) {
+        if (-not $HasArgs) {
             & python -m ati web
         } else {
             & python -m ati @IuaArgs

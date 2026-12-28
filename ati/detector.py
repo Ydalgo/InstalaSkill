@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Autor del proyecto
+# SPDX-License-Identifier: EUPL-1.2 OR AGPL-3.0-only
 """Detección automática de agentes instalados y sondas de herramientas CLI externas."""
 
 from __future__ import annotations
@@ -44,8 +46,11 @@ def detect_agents(
                 reasons.append(f"CLI en PATH: {found}")
         for raw_path in agent.detect_paths:
             path = expand_candidate_path(raw_path, home=home, base=project_root)
-            if path.exists():
-                reasons.append(f"Ruta detectada: {path}")
+            try:
+                if path.exists():
+                    reasons.append(f"Ruta detectada: {path}")
+            except OSError:
+                continue
         results.append(
             DetectedAgent(
                 agent_id=agent.id,

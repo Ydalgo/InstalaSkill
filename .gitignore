@@ -9,3 +9,4 @@ dist/
 build/
 .ati/
 .norma/
+.playwright-cli/

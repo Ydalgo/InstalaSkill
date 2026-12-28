@@ -1,0 +1,23 @@
+version = 1
+
+[[annotations]]
+path = [
+  "src/**",
+  "tests/**",
+  "docs/**",
+  ".github/**",
+  "scripts/**",
+  "README.md",
+  "AGENTS.md",
+  "CONTRIBUTING.md",
+  "LICENSING.md",
+  "LICENSE",
+  "LICENSES/**",
+  ".gitignore",
+  ".gitattributes",
+  ".editorconfig",
+  "REUSE.toml"
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "Autor del proyecto"
+SPDX-License-Identifier = "EUPL-1.2 OR AGPL-3.0-only"

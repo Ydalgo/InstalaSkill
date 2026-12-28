@@ -5,7 +5,7 @@
   "name": "sbom-instalaskill",
   "documentNamespace": "https://spdx.org/spdxdocs/instalaskill-0.2.0",
   "creationInfo": {
-    "created": "2026-12-28T19:30:59Z",
+    "created": "2026-12-28T19:50:44Z",
     "creators": [
       "Tool: norma-sbom 1.2.1"
     ]
