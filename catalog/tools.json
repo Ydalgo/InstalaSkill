@@ -1,0 +1,1003 @@
+{
+  "schema": "ati-tools/v1",
+  "version": "1.1.0",
+  "tools": [
+    {
+      "id": "impeccable",
+      "name": "Impeccable",
+      "module": "design",
+      "kind": "skill",
+      "priority": "muy-alta",
+      "pinned_version": "1.0.0",
+      "rating": 4.9,
+      "rating_label": "Imprescindible",
+      "license": "MIT",
+      "license_note": "Libre para uso personal y comercial conservando el aviso de copyright.",
+      "description": "Vocabulario y procedimientos de diseño profesional (polish, critique, audit, bolder) con soporte de revisión automática mediante hooks.",
+      "source_url": "https://impeccable.style/tutorials/getting-started/",
+      "offline": true,
+      "requires_consent": false,
+      "privacy_warning": null,
+      "maintenance_note": "Incluye flujos de revisión de cambios de UI mediante hooks.",
+      "supported_agents": ["opencode", "antigravity", "claude-code", "codex", "generic"],
+      "context_impact": "bajo",
+      "origin_format": "universal",
+      "external_deps": ["Node.js 18+", "npx"],
+      "vibecoding_integration": "Compatible con .agents/skills/ (Antigravity/Codex), .opencode/skills/ y .claude/skills/.",
+      "verify_command": null,
+      "install_commands": {
+        "generic": "npx --yes impeccable@1.0.0"
+      },
+      "skill_summary": "Procedimientos estructurados de diseño UI: polish, critique, audit, bolder y revisión incremental.",
+      "tips": [
+        "Empieza por 'critique' antes de pedir rediseños grandes para detectar problemas reales de jerarquía.",
+        "Usa 'audit' tras cada cambio de CSS para vigilar contraste WCAG y consistencia."
+      ],
+      "usage_examples": [
+        "Revisa mi pantalla principal con Impeccable en modo critique y propon 3 mejoras concretas.",
+        "Aplica polish a este formulario cuidando estados de foco y contraste en modo oscuro."
+      ],
+      "tags": ["ui", "ux", "hooks", "design-review", "vibecoding"]
+    },
+    {
+      "id": "ui-ux-pro-max",
+      "name": "UI UX Pro Max",
+      "module": "design",
+      "kind": "skill",
+      "priority": "muy-alta",
+      "pinned_version": "2.0.0",
+      "rating": 4.8,
+      "rating_label": "Sobresaliente",
+      "license": "MIT",
+      "license_note": "Permite uso, modificación y distribución comercial con atribución.",
+      "description": "Inteligencia de diseño de interfaces: estilos, paletas, tipografías, componentes y patrones según sector y tecnología.",
+      "source_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "offline": true,
+      "requires_consent": false,
+      "privacy_warning": null,
+      "maintenance_note": "Evita interfaces repetitivas seleccionando sistemas visuales por dominio.",
+      "supported_agents": ["opencode", "antigravity", "claude-code", "codex", "generic"],
+      "context_impact": "bajo",
+      "origin_format": "universal",
+      "external_deps": ["Node.js 18+", "Python 3.10+"],
+      "vibecoding_integration": "Genera tokens CSS locales compatibles con cualquier agente de vibecoding.",
+      "verify_command": null,
+      "install_commands": {
+        "generic": "npx --yes ui-ux-pro-max-skill@2.0.0"
+      },
+      "skill_summary": "Guía de paletas, tipografías, patrones y sistemas de diseño adaptados al sector y stack.",
+      "tips": [
+        "Define siempre si tu proyecto es offline-first para evitar que sugiera fuentes de CDNs externos.",
+        "Guarda la paleta resultante en un archivo de tokens CSS reutilizable."
+      ],
+      "usage_examples": [
+        "Usa UI UX Pro Max para elegir paleta y tipografía de un dashboard financiero claro y oscuro.",
+        "Propón un sistema visual limpio para una app educativa offline sin frameworks pesados."
+      ],
+      "tags": ["ui", "ux", "palettes", "typography", "vibecoding"]
+    },
+    {
+      "id": "axe-core",
+      "name": "axe-core",
+      "module": "design",
+      "kind": "cli",
+      "priority": "alta",
+      "pinned_version": "4.10.2",
+      "rating": 4.7,
+      "rating_label": "Muy recomendada",
+      "license": "MPL-2.0",
+      "license_note": "Código abierto copyleft débil a nivel de archivo; uso libre en proyectos y auditorías.",
+      "description": "Detección automatizada de problemas de accesibilidad WCAG en interfaces web.",
+      "source_url": "https://github.com/dequelabs/axe-core",
+      "offline": true,
+      "requires_consent": false,
+      "privacy_warning": null,
+      "maintenance_note": null,
+      "supported_agents": ["opencode", "antigravity", "claude-code", "codex", "generic"],
+      "context_impact": "bajo",
+      "origin_format": "cli",
+      "external_deps": ["Node.js 18+", "npm", "Navegador Chromium/Chrome"],
+      "vibecoding_integration": "Ejecutable desde CLI para adjuntar resultados WCAG reales como evidencia.",
+      "verify_command": ["axe", "--version"],
+      "install_commands": {
+        "npm": "npm install -g @axe-core/cli@4.10.2"
+      },
+      "skill_summary": "Audita accesibilidad WCAG con @axe-core/cli y reporta incidencias con evidencia verificable.",
+      "tips": [
+        "Combínalo con revisión manual de teclado (Tab/Shift+Tab) y lectores de pantalla.",
+        "Ejecútalo sobre tu servidor local antes de dar una pantalla por terminada."
+      ],
+      "usage_examples": [
+        "axe http://127.0.0.1:3000",
+        "Pide al agente: 'Corrige los errores WCAG críticos reportados por axe-core'."
+      ],
+      "tags": ["accessibility", "wcag", "ui", "audit"]
+    },
+    {
+      "id": "trail-of-bits-skills",
+      "name": "Trail of Bits Skills",
+      "module": "security",
+      "kind": "skill",
+      "priority": "muy-alta",
+      "pinned_version": "1.0.0",
+      "rating": 4.9,
+      "rating_label": "Imprescindible",
+      "license": "CC-BY-SA-4.0",
+      "license_note": "Permite uso y adaptación citando autoría y compartiendo mejoras bajo la misma licencia.",
+      "description": "Catálogo de skills y procedimientos especializados para auditorías de seguridad, análisis de vulnerabilidades y revisión defensiva.",
+      "source_url": "https://github.com/trailofbits/skills",
+      "offline": true,
+      "requires_consent": false,
+      "privacy_warning": null,
+      "maintenance_note": "Catálogo modular: instalar solo las sub-skills necesarias para no inflar el contexto.",
+      "supported_agents": ["opencode", "antigravity", "claude-code", "codex", "generic"],
+      "context_impact": "medio",
+      "origin_format": "claude-code",
+      "external_deps": ["Git"],
+      "vibecoding_integration": "Adaptada automáticamente por iua desde rutas .claude/skills/ y CLAUDE.md hacia el agente destino.",
+      "verify_command": null,
+      "install_commands": {
+        "git": "git clone --depth 1 https://github.com/trailofbits/skills.git"
+      },
+      "skill_summary": "Flujos defensivos de auditoría de seguridad, revisión diferencial, contexto de auditoría y sharp-edges.",
+      "tips": [
+        "Usa primero audit-context-building para entender el código antes de buscar vulnerabilidades.",
+        "No cargues todas las sub-skills a la vez: mantén el contexto ligero."
+      ],
+      "usage_examples": [
+        "Haz una revisión diferencial de seguridad de los últimos cambios en autenticación.",
+        "Analiza este archivo de configuración buscando defaults peligrosos (sharp-edges)."
+      ],
+      "tags": ["security", "audit", "defensive", "appsec", "claude-code-origin"]
+    },
+    {
+      "id": "playwright-cli",
+      "name": "Playwright CLI",
+      "module": "browser",
+      "kind": "cli",
+      "priority": "muy-alta",
+      "pinned_version": "1.51.0",
+      "rating": 4.9,
+      "rating_label": "Imprescindible",
+      "license": "Apache-2.0",
+      "license_note": "Licencia permisiva con concesión explícita de patentes; ideal para uso profesional.",
+      "description": "Automatización y verificación real en navegador mediante CLI orientada a agentes, reduciendo consumo de contexto frente a MCP voluminosos.",
+      "source_url": "https://playwright.dev/docs/getting-started-cli",
+      "offline": true,
+      "requires_consent": false,
+      "privacy_warning": null,
+      "maintenance_note": "Preferido sobre servidores MCP pesados para mantener bajo el uso de contexto.",
+      "supported_agents": ["opencode", "antigravity", "claude-code", "codex", "generic"],
+      "context_impact": "bajo",
+      "origin_format": "cli",
+      "external_deps": ["Node.js 18+ o Python 3.10+", "Navegador Chromium (playwright install chromium)"],
+      "vibecoding_integration": "Permite que cualquier agente pruebe la web real y tome capturas sin cargar esquemas MCP enormes.",
+      "verify_command": ["playwright", "--version"],
+      "install_commands": {
+        "npm": "npm install -g playwright@1.51.0",
+        "pip": "python -m pip install playwright==1.51.0"
+      },
+      "skill_summary": "Ejecuta pruebas E2E, capturas y verificación real en navegador usando comandos CLI compactos.",
+      "tips": [
+        "Tras instalar el CLI ejecuta 'playwright install chromium' una sola vez.",
+        "Guarda las capturas en una carpeta temporal ignorada por Git."
+      ],
+      "usage_examples": [
+        "playwright install chromium",
+        "Abre mi app local, comprueba errores de consola y toma capturas en escritorio y móvil."
+      ],
+      "tags": ["browser", "e2e", "testing", "visual", "cli-first"]
+    },
+    {
+      "id": "semgrep",
+      "name": "Semgrep",
+      "module": "security",
+      "kind": "cli",
+      "priority": "muy-alta",
+      "pinned_version": "1.110.0",
+      "rating": 4.8,
+      "rating_label": "Sobresaliente",
+      "license": "LGPL-2.1",
+      "license_note": "Motor abierto bajo LGPL-2.1; uso gratuito para escaneo local de repositorios.",
+      "description": "Análisis estático de código (SAST) multilenguaje para detectar patrones inseguros, errores y vulnerabilidades.",
+      "source_url": "https://docs.semgrep.dev/prerequisites",
+      "offline": true,
+      "requires_consent": false,
+      "privacy_warning": null,
+      "maintenance_note": "Usar con reglas locales (--config auto o p/default) para verificación independiente.",
+      "supported_agents": ["opencode", "antigravity", "claude-code", "codex", "generic"],
+      "context_impact": "bajo",
+      "origin_format": "cli",
+      "external_deps": ["Python 3.10+"],
+      "vibecoding_integration": "El agente puede ejecutar reglas independientes sobre sus propios cambios y adjuntar el JSON.",
+      "verify_command": ["semgrep", "--version"],
+      "install_commands": {
+        "pip": "python -m pip install semgrep==1.110.0",
+        "winget": "winget install --id Semgrep.Semgrep -e"
+      },
+      "skill_summary": "Verifica cambios con reglas SAST independientes y adjunta salida JSON como evidencia.",
+      "tips": [
+        "Exporta resultados con '--json' cuando necesites evidencias trazables.",
+        "Úsalo especialmente antes de hacer push de endpoints, auth o manejo de archivos."
+      ],
+      "usage_examples": [
+        "semgrep --config auto .",
+        "semgrep --config p/python --json ."
+      ],
+      "tags": ["sast", "security", "static-analysis", "cli-first"]
+    },
+    {
+      "id": "trivy",
+      "name": "Trivy",
+      "module": "security",
+      "kind": "cli",
+      "priority": "muy-alta",
+      "pinned_version": "0.60.0",
+      "rating": 4.8,
+      "rating_label": "Sobresaliente",
+      "license": "Apache-2.0",
+      "license_note": "Licencia abierta permisiva para uso personal, educativo y empresarial.",
+      "description": "Escaneo de vulnerabilidades, configuraciones incorrectas, secretos y licencias en sistemas de archivos y contenedores.",
+      "source_url": "https://trivy.dev/docs/dev/target/filesystem/",
+      "offline": true,
+      "requires_consent": false,
+      "privacy_warning": null,
+      "maintenance_note": null,
+      "supported_agents": ["opencode", "antigravity", "claude-code", "codex", "generic"],
+      "context_impact": "bajo",
+      "origin_format": "cli",
+      "external_deps": ["winget, scoop o choco (Windows)"],
+      "vibecoding_integration": "Un solo comando cubre CVEs, secretos, IaC y licencias en cualquier stack.",
+      "verify_command": ["trivy", "--version"],
+      "install_commands": {
+        "winget": "winget install --id AquaSecurity.Trivy -e",
+        "choco": "choco install trivy -y",
+        "scoop": "scoop install trivy"
+      },
+      "skill_summary": "Analiza sistema de archivos, dependencias, secretos e IaC con salida verificable.",
+      "tips": [
+        "Ejecuta 'trivy fs .' para auditar rápidamente un proyecto sin Docker.",
+        "Filtra severidades altas y críticas con '--severity HIGH,CRITICAL'."
+      ],
+      "usage_examples": [
+        "trivy fs .",
+        "trivy fs --scanners vuln,secret,misconfig ."
+      ],
+      "tags": ["security", "containers", "secrets", "licenses", "supply-chain"]
+    },
+    {
+      "id": "osv-scanner",
+      "name": "OSV-Scanner",
+      "module": "dependencies",
+      "kind": "cli",
+      "priority": "alta",
+      "pinned_version": "2.0.0",
+      "rating": 4.7,
+      "rating_label": "Muy recomendada",
+      "license": "Apache-2.0",
+      "license_note": "Código abierto permisivo mantenido por Google.",
+      "description": "Comprueba dependencias frente a la base de datos pública OSV de vulnerabilidades conocidas.",
+      "source_url": "https://github.com/google/osv-scanner",
+      "offline": false,
+      "requires_consent": false,
+      "privacy_warning": "Consulta identificadores de paquetes/versiones contra la API pública OSV salvo que se use base local offline.",
+      "maintenance_note": null,
+      "supported_agents": ["opencode", "antigravity", "claude-code", "codex", "generic"],
+      "context_impact": "bajo",
+      "origin_format": "cli",
+      "external_deps": ["winget, scoop o Go 1.22+"],
+      "vibecoding_integration": "Verifica lockfiles generados por agentes antes de desplegar.",
+      "verify_command": ["osv-scanner", "--version"],
+      "install_commands": {
+        "winget": "winget install --id Google.OSVScanner -e",
+        "scoop": "scoop install osv-scanner",
+        "go": "go install github.com/google/osv-scanner/v2/cmd/osv-scanner@v2.0.0"
+      },
+      "skill_summary": "Audita lockfiles y manifiestos de dependencias contra OSV y registra vulnerabilidades con evidencia.",
+      "tips": [
+        "Asegúrate de tener lockfiles actualizados (package-lock.json, uv.lock, requirements.txt).",
+        "Ejecútalo siempre que un agente añada nuevas librerías."
+      ],
+      "usage_examples": [
+        "osv-scanner scan source -r .",
+        "osv-scanner scan source --format json -r ."
+      ],
+      "tags": ["dependencies", "supply-chain", "cve"]
+    },
+    {
+      "id": "snyk-agent-scan",
+      "name": "Snyk Agent Scan",
+      "module": "agents",
+      "kind": "cli",
+      "priority": "alta-con-reservas",
+      "pinned_version": "0.7.5",
+      "rating": 4.4,
+      "rating_label": "Útil con reservas de privacidad",
+      "license": "Apache-2.0",
+      "license_note": "CLI de código abierto; el servicio de análisis en nube tiene términos propios de Snyk.",
+      "description": "Detecta riesgos en agentes, servidores MCP, herramientas y skills: inyección de instrucciones, manipulación de herramientas y exposición de información.",
+      "source_url": "https://github.com/snyk/agent-scan",
+      "offline": false,
+      "requires_consent": true,
+      "privacy_warning": "AVISO DE PRIVACIDAD: transmite información de configuración, MCP y componentes al servicio externo de análisis de Snyk. No es completamente offline.",
+      "maintenance_note": "Usar solo con consentimiento explícito y sin secretos sin sanitizar en la configuración.",
+      "supported_agents": ["opencode", "antigravity", "claude-code", "codex", "generic"],
+      "context_impact": "bajo",
+      "origin_format": "cli",
+      "external_deps": ["Python 3.10+ o uv", "Token de Snyk (opcional/sesión)"],
+      "vibecoding_integration": "Audita configuraciones MCP y SKILL.md de terceros antes de añadirlos a tu agente.",
+      "verify_command": ["snyk-agent-scan", "--version"],
+      "install_commands": {
+        "pip": "python -m pip install snyk-agent-scan==0.7.5",
+        "uv": "uvx snyk-agent-scan@0.7.5"
+      },
+      "skill_summary": "Escanea skills y servidores MCP en busca de inyección de instrucciones, manipulación de herramientas y exposición de secretos.",
+      "tips": [
+        "Revisa qué archivos de configuración vas a escanear para no enviar credenciales en claro.",
+        "Configura tu token únicamente en variable de sesión, nunca dentro del repositorio."
+      ],
+      "usage_examples": [
+        "snyk-agent-scan --skills .agents/skills",
+        "Pide al agente que analice los riesgos reportados antes de habilitar un MCP externo."
+      ],
+      "tags": ["agents", "mcp", "security", "cloud-assisted", "mcp-security"]
+    },
+    {
+      "id": "gitleaks",
+      "name": "Gitleaks",
+      "module": "security",
+      "kind": "cli",
+      "priority": "alta",
+      "pinned_version": "8.24.2",
+      "rating": 4.6,
+      "rating_label": "Muy recomendada",
+      "license": "MIT",
+      "license_note": "Licencia abierta MIT muy permisiva.",
+      "description": "Detección de contraseñas, tokens, claves API y secretos expuestos en repositorios Git y archivos locales.",
+      "source_url": "https://github.com/gitleaks/gitleaks",
+      "offline": true,
+      "requires_consent": false,
+      "privacy_warning": null,
+      "maintenance_note": "Sigue siendo útil para secretos; actualmente en fase de mantenimiento de seguridad.",
+      "supported_agents": ["opencode", "antigravity", "claude-code", "codex", "generic"],
+      "context_impact": "bajo",
+      "origin_format": "cli",
+      "external_deps": ["Git", "winget, scoop o choco (Windows)"],
+      "vibecoding_integration": "Excelente red de seguridad antes de subir código generado por IA a GitHub.",
+      "verify_command": ["gitleaks", "version"],
+      "install_commands": {
+        "winget": "winget install --id Gitleaks.Gitleaks -e",
+        "choco": "choco install gitleaks -y",
+        "scoop": "scoop install gitleaks"
+      },
+      "skill_summary": "Busca credenciales y tokens expuestos en working tree e historial Git antes de publicar cambios.",
+      "tips": [
+        "Úsalo junto con Trivy para doble cobertura de detección de secretos.",
+        "Añade un archivo .gitleaks.toml si necesitas documentar falsos positivos de prueba."
+      ],
+      "usage_examples": [
+        "gitleaks detect --source . --no-banner",
+        "gitleaks protect --staged --no-banner"
+      ],
+      "tags": ["secrets", "git", "security"]
+    },
+    {
+      "id": "syft",
+      "name": "Syft",
+      "module": "dependencies",
+      "kind": "cli",
+      "priority": "media-alta",
+      "pinned_version": "1.20.0",
+      "rating": 4.6,
+      "rating_label": "Muy recomendada",
+      "license": "Apache-2.0",
+      "license_note": "Licencia abierta Apache-2.0 apta para proyectos comerciales y auditoría.",
+      "description": "Generación de inventarios SBOM (Software Bill of Materials) para proyectos y contenedores.",
+      "source_url": "https://github.com/anchore/syft",
+      "offline": true,
+      "requires_consent": false,
+      "privacy_warning": null,
+      "maintenance_note": null,
+      "supported_agents": ["opencode", "antigravity", "claude-code", "codex", "generic"],
+      "context_impact": "bajo",
+      "origin_format": "cli",
+      "external_deps": ["winget, scoop o choco (Windows)"],
+      "vibecoding_integration": "Genera inventario verificable en SPDX o CycloneDX de todo lo que añadió el agente.",
+      "verify_command": ["syft", "version"],
+      "install_commands": {
+        "winget": "winget install --id Anchore.Syft -e",
+        "scoop": "scoop install syft",
+        "choco": "choco install syft -y"
+      },
+      "skill_summary": "Genera SBOM en formato CycloneDX o SPDX como evidencia de inventario de componentes.",
+      "tips": [
+        "Guarda el SBOM en SPDX JSON para integrarlo fácilmente con Trivy u OSV-Scanner."
+      ],
+      "usage_examples": [
+        "syft . -o spdx-json=sbom.spdx.json",
+        "syft . -o cyclonedx-json=sbom.cdx.json"
+      ],
+      "tags": ["sbom", "dependencies", "compliance", "supply-chain"]
+    },
+    {
+      "id": "stryker",
+      "name": "Stryker Mutator",
+      "module": "testing",
+      "kind": "cli",
+      "priority": "media-alta",
+      "pinned_version": "8.7.1",
+      "rating": 4.5,
+      "rating_label": "Recomendada para tests críticos",
+      "license": "Apache-2.0",
+      "license_note": "Licencia abierta permisiva Apache-2.0.",
+      "description": "Pruebas de mutación para verificar si la suite de tests detecta fallos introducidos deliberadamente.",
+      "source_url": "https://stryker-mutator.io/",
+      "offline": true,
+      "requires_consent": false,
+      "privacy_warning": null,
+      "maintenance_note": "Recomendado para suites críticas en JS/TS, .NET o Scala; consumo de CPU moderado.",
+      "supported_agents": ["opencode", "antigravity", "claude-code", "codex", "generic"],
+      "context_impact": "bajo",
+      "origin_format": "cli",
+      "external_deps": ["Node.js 18+", "npm"],
+      "vibecoding_integration": "Evita tests 'decorativos' generados por IA que pasan pero no detectan errores reales.",
+      "verify_command": ["stryker", "--version"],
+      "install_commands": {
+        "npm": "npm install -D @stryker-mutator/core@8.7.1"
+      },
+      "skill_summary": "Ejecuta mutation testing sobre módulos críticos para medir eficacia real de los tests.",
+      "tips": [
+        "Empieza mutando solo un módulo crítico para no tardar demasiado en la primera ejecución."
+      ],
+      "usage_examples": [
+        "npx stryker init",
+        "npx stryker run"
+      ],
+      "tags": ["testing", "mutation", "quality", "mutation-testing"]
+    },
+    {
+      "id": "ruff",
+      "name": "Ruff",
+      "module": "quality",
+      "kind": "cli",
+      "priority": "alta",
+      "pinned_version": "0.9.9",
+      "rating": 4.9,
+      "rating_label": "Imprescindible en Python",
+      "license": "MIT",
+      "license_note": "Licencia MIT libre y permisiva.",
+      "description": "Linter y formateador ultrarrápido para proyectos Python.",
+      "source_url": "https://github.com/astral-sh/ruff",
+      "offline": true,
+      "requires_consent": false,
+      "privacy_warning": null,
+      "maintenance_note": null,
+      "supported_agents": ["opencode", "antigravity", "claude-code", "codex", "generic"],
+      "context_impact": "bajo",
+      "origin_format": "cli",
+      "external_deps": ["Python 3.10+"],
+      "vibecoding_integration": "El feedback instantáneo reduce errores de sintaxis e imports en bucles de vibecoding.",
+      "verify_command": ["ruff", "--version"],
+      "install_commands": {
+        "pip": "python -m pip install ruff==0.9.9",
+        "winget": "winget install --id astral-sh.ruff -e"
+      },
+      "skill_summary": "Comprueba estilo, imports, errores comunes y mantenibilidad en código Python.",
+      "tips": [
+        "Usa 'ruff format .' seguido de 'ruff check --fix .' antes de cada commit."
+      ],
+      "usage_examples": [
+        "ruff check .",
+        "ruff format --check ."
+      ],
+      "tags": ["python", "lint", "quality", "cli-first"]
+    },
+    {
+      "id": "sonarqube",
+      "name": "SonarQube Scanner",
+      "module": "quality",
+      "kind": "cli",
+      "priority": "media",
+      "pinned_version": "7.0.2",
+      "rating": 4.3,
+      "rating_label": "Recomendada en equipos",
+      "license": "LGPL-3.0",
+      "license_note": "Scanner abierto bajo LGPL-3.0; depende de la edición de servidor SonarQube elegida.",
+      "description": "Análisis de deuda técnica, duplicidades y calidad general conectado a una instancia SonarQube.",
+      "source_url": "https://docs.sonarsource.com/sonarqube/",
+      "offline": false,
+      "requires_consent": false,
+      "privacy_warning": "Envía métricas y código fuente al servidor SonarQube configurado por la organización.",
+      "maintenance_note": "Requiere un servidor SonarQube activo (local o remoto).",
+      "supported_agents": ["opencode", "antigravity", "claude-code", "codex", "generic"],
+      "context_impact": "bajo",
+      "origin_format": "cli",
+      "external_deps": ["Java 17+", "Servidor SonarQube local o remoto"],
+      "vibecoding_integration": "Permite vigilar deuda técnica y duplicidades cuando hay servidor SonarQube.",
+      "verify_command": ["sonar-scanner", "--version"],
+      "install_commands": {
+        "scoop": "scoop install sonar-scanner",
+        "choco": "choco install sonarscanner-cli -y"
+      },
+      "skill_summary": "Ejecuta análisis de deuda técnica y duplicidades cuando hay servidor SonarQube disponible.",
+      "tips": [
+        "No es imprescindible para proyectos personales pequeños; úsalo cuando ya tengas servidor activo."
+      ],
+      "usage_examples": [
+        "sonar-scanner -Dsonar.projectKey=mi-proyecto"
+      ],
+      "tags": ["quality", "technical-debt", "duplication"]
+    },
+    {
+      "id": "kube-bench",
+      "name": "kube-bench",
+      "module": "security",
+      "kind": "cli",
+      "priority": "condicional",
+      "pinned_version": "0.10.0",
+      "rating": 4.4,
+      "rating_label": "Solo para Kubernetes",
+      "license": "Apache-2.0",
+      "license_note": "Licencia abierta Apache-2.0.",
+      "description": "Auditoría de seguridad de clústeres y configuraciones Kubernetes basada en CIS Benchmarks.",
+      "source_url": "https://github.com/aquasecurity/kube-bench",
+      "offline": true,
+      "requires_consent": false,
+      "privacy_warning": null,
+      "maintenance_note": "Solo necesario en proyectos con infraestructura Kubernetes.",
+      "supported_agents": ["opencode", "antigravity", "claude-code", "codex", "generic"],
+      "context_impact": "bajo",
+      "origin_format": "cli",
+      "external_deps": ["Clúster o manifiestos Kubernetes", "kubectl (opcional)"],
+      "vibecoding_integration": "Añade verificación CIS automatizada para proyectos con infraestructura Kubernetes.",
+      "verify_command": ["kube-bench", "version"],
+      "install_commands": {
+        "choco": "choco install kube-bench -y"
+      },
+      "skill_summary": "Evalúa cumplimiento CIS en nodos y manifiestos Kubernetes.",
+      "tips": [
+        "Ignórala si tu proyecto no utiliza Kubernetes para mantener el entorno ligero."
+      ],
+      "usage_examples": [
+        "kube-bench run"
+      ],
+      "tags": ["kubernetes", "cis", "containers", "security"]
+    },
+    {
+      "id": "ydalgo-antifugas",
+      "name": "AntiFugas",
+      "module": "ydalgo",
+      "kind": "skill",
+      "priority": "muy-alta",
+      "pinned_version": "1.0.0",
+      "featured": true,
+      "rating": 4.9,
+      "rating_label": "App propia Ydalgo",
+      "license": "Revisar repo",
+      "license_note": "Consulta el archivo LICENSE en el repositorio oficial de GitHub.",
+      "description": "Apoya a los modelos en entornos de VibeCoding para escanear la seguridad del proyecto con el menor coste en tokens posible.",
+      "source_url": "https://github.com/Ydalgo/AntiFugas",
+      "offline": true,
+      "requires_consent": false,
+      "privacy_warning": null,
+      "maintenance_note": "Aplicación oficial del ecosistema Ydalgo.",
+      "supported_agents": ["opencode", "antigravity", "claude-code", "codex", "generic"],
+      "context_impact": "bajo",
+      "origin_format": "universal",
+      "external_deps": ["Python 3.10+", "Git"],
+      "vibecoding_integration": "Reduce el consumo de tokens al auditar seguridad de código generado por IA.",
+      "verify_command": null,
+      "install_commands": {
+        "git": "git clone --depth 1 https://github.com/Ydalgo/AntiFugas.git"
+      },
+      "skill_summary": "Escaneo de seguridad del proyecto optimizado para mínimo coste de tokens en vibecoding.",
+      "tutorial_steps": [
+        {
+          "title": "Clonar repositorio",
+          "command": "git clone --depth 1 https://github.com/Ydalgo/AntiFugas.git",
+          "note": "Descarga la versión más reciente de AntiFugas en local."
+        },
+        {
+          "title": "Revisar guía del proyecto",
+          "command": "cd AntiFugas && ls",
+          "note": "Sigue el README local para ejecutar tu primer escaneo de seguridad."
+        }
+      ],
+      "tips": [
+        "Combínalo con Guarda-Tokens y Gitleaks para auditorías rápidas con mínimo gasto de contexto."
+      ],
+      "usage_examples": [
+        "Pide al agente que ejecute AntiFugas antes de subir cambios a GitHub."
+      ],
+      "tags": ["ydalgo", "security", "vibecoding", "tokens"]
+    },
+    {
+      "id": "ydalgo-guarda-tokens",
+      "name": "Guarda-Tokens (gt)",
+      "module": "ydalgo",
+      "kind": "cli",
+      "priority": "muy-alta",
+      "pinned_version": "1.2.3",
+      "featured": true,
+      "rating": 4.9,
+      "rating_label": "App propia Ydalgo",
+      "license": "Revisar repo",
+      "license_note": "Consulta el archivo LICENSE en el repositorio oficial de GitHub.",
+      "description": "Herramienta CLI para ahorro de tokens y contexto en agentes de programación: símbolos, lecturas con etag, búsquedas acotadas, árbol compacto y verificaciones.",
+      "source_url": "https://github.com/Ydalgo/Guarda-Tokens",
+      "offline": true,
+      "requires_consent": false,
+      "privacy_warning": null,
+      "maintenance_note": "Aplicación oficial del ecosistema Ydalgo.",
+      "supported_agents": ["opencode", "antigravity", "claude-code", "codex", "generic"],
+      "context_impact": "bajo",
+      "origin_format": "cli",
+      "external_deps": ["Python 3.10+", "Git"],
+      "vibecoding_integration": "Permite leer rangos concretos y ahorrar contexto en OpenCode, Antigravity, Claude Code y Codex.",
+      "verify_command": ["gt", "--help"],
+      "install_commands": {
+        "git": "git clone --depth 1 https://github.com/Ydalgo/Guarda-Tokens.git"
+      },
+      "skill_summary": "Ahorra tokens con gt symbols, gt read --etag, gt tree, gt search y gt verify.",
+      "tutorial_steps": [
+        {
+          "title": "Comprobar si gt está instalado",
+          "command": "gt stats",
+          "note": "Si responde con estadísticas ya está listo en tu PATH."
+        },
+        {
+          "title": "Clonar si aún no lo tienes",
+          "command": "git clone --depth 1 https://github.com/Ydalgo/Guarda-Tokens.git",
+          "note": "Instálalo siguiendo el README del repositorio."
+        }
+      ],
+      "tips": [
+        "Usa 'gt symbols <archivo>' antes de leer archivos grandes para no saturar el contexto.",
+        "Reutiliza '--etag' para evitar releer archivos sin cambios."
+      ],
+      "usage_examples": [
+        "gt tree . --depth 3 --limit 80",
+        "gt search . \"def main\" --limit 20"
+      ],
+      "tags": ["ydalgo", "tokens", "context", "cli-first", "vibecoding"]
+    },
+    {
+      "id": "ydalgo-norma",
+      "name": "NORMA",
+      "module": "ydalgo",
+      "kind": "cli",
+      "priority": "muy-alta",
+      "pinned_version": "1.2.1",
+      "featured": true,
+      "rating": 4.9,
+      "rating_label": "App propia Ydalgo",
+      "license": "Revisar repo",
+      "license_note": "Consulta el archivo LICENSE en el repositorio oficial de GitHub.",
+      "description": "Estándar personal de ingeniería de software para facilitar el inicio de proyectos, la unificación de criterios, la auditoría normativa y las evidencias verificables.",
+      "source_url": "https://github.com/Ydalgo/Norma",
+      "offline": true,
+      "requires_consent": false,
+      "privacy_warning": null,
+      "maintenance_note": "Aplicación oficial del ecosistema Ydalgo.",
+      "supported_agents": ["opencode", "antigravity", "claude-code", "codex", "generic"],
+      "context_impact": "bajo",
+      "origin_format": "cli",
+      "external_deps": ["Python 3.10+"],
+      "vibecoding_integration": "Aporta preflight normativo, auditoría de arquitectura, seguridad y generación de SBOM.",
+      "verify_command": ["norma", "--help"],
+      "install_commands": {
+        "git": "git clone --depth 1 https://github.com/Ydalgo/Norma.git"
+      },
+      "skill_summary": "Preflight normativo, verificación de entrega, auditoría de seguridad/documentación y SBOM.",
+      "tutorial_steps": [
+        {
+          "title": "Preflight antes de editar",
+          "command": "norma preflight --tarea \"Descripcion de la tarea\"",
+          "note": "Te indica las reglas aplicables y verificaciones recomendadas."
+        },
+        {
+          "title": "Auditoría de seguridad y SBOM",
+          "command": "norma --detalle minimo auditar seguridad",
+          "note": "Comprueba secretos, amenazas IA y vigencia de sbom.spdx.json."
+        }
+      ],
+      "tips": [
+        "Ejecuta 'norma preflight' al empezar cada cambio y 'norma --detalle minimo ejecutar --flujo entrega' antes de entregar."
+      ],
+      "usage_examples": [
+        "norma preflight --tarea \"Revisar autenticacion\"",
+        "norma sbom generar"
+      ],
+      "tags": ["ydalgo", "governance", "audit", "sbom", "quality"]
+    },
+    {
+      "id": "ydalgo-github-token-manager",
+      "name": "GitHub Token Manager (gtm)",
+      "module": "ydalgo",
+      "kind": "cli",
+      "priority": "muy-alta",
+      "pinned_version": "0.3.4",
+      "featured": true,
+      "rating": 4.9,
+      "rating_label": "App propia Ydalgo",
+      "license": "GPL-3.0",
+      "license_note": "Licencia libre copyleft GPL-3.0.",
+      "description": "Administrador multiplataforma de credenciales temporales y acceso seguro a repositorios GitHub sin exponer tokens.",
+      "source_url": "https://github.com/Ydalgo/GitHub-Token-Manager",
+      "offline": true,
+      "requires_consent": false,
+      "privacy_warning": null,
+      "maintenance_note": "Aplicación oficial del ecosistema Ydalgo.",
+      "supported_agents": ["opencode", "antigravity", "claude-code", "codex", "generic"],
+      "context_impact": "bajo",
+      "origin_format": "cli",
+      "external_deps": ["Python 3.10+", "Git", "GitHub CLI (gh)"],
+      "vibecoding_integration": "Delega operaciones git/gh autenticadas sin exponer tokens ni tocar .git/config.",
+      "verify_command": ["gtm", "--help"],
+      "install_commands": {
+        "git": "git clone --depth 1 https://github.com/Ydalgo/GitHub-Token-Manager.git"
+      },
+      "skill_summary": "Gestiona credenciales temporales y ejecuta git/gh de forma segura con gtm status, gtm ship y gtm exec.",
+      "tutorial_steps": [
+        {
+          "title": "Revisar estado del repositorio",
+          "command": "gtm status",
+          "note": "Muestra un resumen compacto del repositorio actual."
+        },
+        {
+          "title": "Publicar cambios de forma segura",
+          "command": "gtm ship --all -m \"mensaje de commit\"",
+          "note": "Realiza comprobaciones, backup, commit y push sin exponer tokens."
+        }
+      ],
+      "tips": [
+        "Nunca pegues tokens de GitHub en chats ni archivos de configuración; usa siempre 'gtm'."
+      ],
+      "usage_examples": [
+        "gtm status",
+        "gtm exec -- git log -n 5"
+      ],
+      "tags": ["ydalgo", "github", "security", "credentials", "cli-first"]
+    },
+    {
+      "id": "ydalgo-guarida",
+      "name": "GuarIdA",
+      "module": "ydalgo",
+      "kind": "skill",
+      "priority": "muy-alta",
+      "pinned_version": "1.0.0",
+      "featured": true,
+      "rating": 4.9,
+      "rating_label": "App propia Ydalgo",
+      "license": "Revisar repo",
+      "license_note": "Consulta el archivo LICENSE en el repositorio oficial de GitHub.",
+      "description": "Plataforma orientada a la democratización privada y offline de la inteligencia artificial.",
+      "source_url": "https://github.com/Ydalgo/GuarIdA",
+      "offline": true,
+      "requires_consent": false,
+      "privacy_warning": null,
+      "maintenance_note": "Aplicación oficial del ecosistema Ydalgo.",
+      "supported_agents": ["opencode", "antigravity", "claude-code", "codex", "generic"],
+      "context_impact": "bajo",
+      "origin_format": "universal",
+      "external_deps": ["Python 3.10+", "Git"],
+      "vibecoding_integration": "Prioriza privacidad local, aislamiento y operación offline sin depender de CDNs.",
+      "verify_command": null,
+      "install_commands": {
+        "git": "git clone --depth 1 https://github.com/Ydalgo/GuarIdA.git"
+      },
+      "skill_summary": "Enfoque de IA privada, offline-first, seguridad local y control total del usuario.",
+      "tutorial_steps": [
+        {
+          "title": "Clonar GuarIdA",
+          "command": "git clone --depth 1 https://github.com/Ydalgo/GuarIdA.git",
+          "note": "Descarga el repositorio oficial de GuarIdA."
+        },
+        {
+          "title": "Explorar documentación local",
+          "command": "cd GuarIdA && ls",
+          "note": "Sigue la guía de arranque offline indicada en su README."
+        }
+      ],
+      "tips": [
+        "Si trabajas con interfaces offline, evita añadir CDNs o fuentes externas."
+      ],
+      "usage_examples": [
+        "Revisa mi proyecto para asegurar que funciona 100% offline y respeta la privacidad local."
+      ],
+      "tags": ["ydalgo", "privacy", "offline", "local-ai"]
+    },
+    {
+      "id": "ydalgo-open-ocreader",
+      "name": "Open-OCReader",
+      "module": "ydalgo",
+      "kind": "skill",
+      "priority": "alta",
+      "pinned_version": "1.0.0",
+      "featured": true,
+      "rating": 4.8,
+      "rating_label": "App propia Ydalgo",
+      "license": "GPL-3.0",
+      "license_note": "Licencia libre copyleft GPL-3.0.",
+      "description": "OCR rápido y offline con RapidOCR para convertir cualquier imagen o PDF a PDF buscable, con conector para usar IA local.",
+      "source_url": "https://github.com/Ydalgo/Open-OCReader",
+      "offline": true,
+      "requires_consent": false,
+      "privacy_warning": null,
+      "maintenance_note": "Aplicación oficial del ecosistema Ydalgo.",
+      "supported_agents": ["opencode", "antigravity", "claude-code", "codex", "generic"],
+      "context_impact": "bajo",
+      "origin_format": "universal",
+      "external_deps": ["Python 3.10+", "Git"],
+      "vibecoding_integration": "Ideal para digitalizar documentación privada sin subir archivos a servicios externos.",
+      "verify_command": null,
+      "install_commands": {
+        "git": "git clone --depth 1 https://github.com/Ydalgo/Open-OCReader.git"
+      },
+      "skill_summary": "Convierte imágenes y PDFs escaneados a PDF buscable de forma local con RapidOCR.",
+      "tutorial_steps": [
+        {
+          "title": "Clonar Open-OCReader",
+          "command": "git clone --depth 1 https://github.com/Ydalgo/Open-OCReader.git",
+          "note": "Obtén el código fuente oficial."
+        },
+        {
+          "title": "Instalar y arrancar",
+          "command": "cd Open-OCReader && ls",
+          "note": "Consulta su README para procesar tus PDFs e imágenes offline."
+        }
+      ],
+      "tips": [
+        "Procesa documentos sensibles siempre en modo local sin subirlos a OCR en la nube."
+      ],
+      "usage_examples": [
+        "Convierte este lote de facturas escaneadas en PDFs buscables usando Open-OCReader."
+      ],
+      "tags": ["ydalgo", "ocr", "pdf", "offline", "local-ai"]
+    },
+    {
+      "id": "ydalgo-optimizerso",
+      "name": "OptimizerSO",
+      "module": "ydalgo",
+      "kind": "skill",
+      "priority": "media-alta",
+      "pinned_version": "1.0.0",
+      "featured": true,
+      "rating": 4.7,
+      "rating_label": "App propia Ydalgo",
+      "license": "MIT",
+      "license_note": "Licencia abierta MIT muy permisiva.",
+      "description": "Optimizador de sistema operativo y limpieza de archivos desechables para mantener el equipo ágil.",
+      "source_url": "https://github.com/Ydalgo/OptimizerSO",
+      "offline": true,
+      "requires_consent": false,
+      "privacy_warning": null,
+      "maintenance_note": "Aplicación oficial del ecosistema Ydalgo.",
+      "supported_agents": ["opencode", "antigravity", "claude-code", "codex", "generic"],
+      "context_impact": "bajo",
+      "origin_format": "universal",
+      "external_deps": ["Python 3.10+", "Git"],
+      "vibecoding_integration": "Mantiene limpias cachés y temporales que acumulan los proyectos de desarrollo.",
+      "verify_command": null,
+      "install_commands": {
+        "git": "git clone --depth 1 https://github.com/Ydalgo/OptimizerSO.git"
+      },
+      "skill_summary": "Optimiza el sistema operativo y limpia archivos temporales desechables.",
+      "tutorial_steps": [
+        {
+          "title": "Clonar OptimizerSO",
+          "command": "git clone --depth 1 https://github.com/Ydalgo/OptimizerSO.git",
+          "note": "Descarga el repositorio oficial."
+        },
+        {
+          "title": "Revisar opciones seguras",
+          "command": "cd OptimizerSO && ls",
+          "note": "Revisa el README antes de ejecutar limpiezas en tu sistema."
+        }
+      ],
+      "tips": [
+        "Revisa siempre qué carpetas temporales se van a limpiar antes de confirmar."
+      ],
+      "usage_examples": [
+        "Usa OptimizerSO para liberar espacio de archivos temporales desechables."
+      ],
+      "tags": ["ydalgo", "windows", "cleanup", "optimization"]
+    },
+    {
+      "id": "ydalgo-ncl",
+      "name": "NCL (Núcleo de Comprensión Lingüística)",
+      "module": "ydalgo",
+      "kind": "skill",
+      "priority": "media-alta",
+      "pinned_version": "1.0.0",
+      "featured": true,
+      "rating": 4.7,
+      "rating_label": "App propia Ydalgo",
+      "license": "Revisar repo",
+      "license_note": "Consulta el archivo LICENSE en el repositorio oficial de GitHub.",
+      "description": "Alternativa ligera a los LLM para entender texto en español pensada para hardware modesto donde correr un modelo grande es inviable.",
+      "source_url": "https://github.com/Ydalgo/ncl",
+      "offline": true,
+      "requires_consent": false,
+      "privacy_warning": null,
+      "maintenance_note": "Aplicación oficial del ecosistema Ydalgo.",
+      "supported_agents": ["opencode", "antigravity", "claude-code", "codex", "generic"],
+      "context_impact": "bajo",
+      "origin_format": "universal",
+      "external_deps": ["Python 3.10+", "Git"],
+      "vibecoding_integration": "Explora comprensión determinista del español en equipos con pocos recursos.",
+      "verify_command": null,
+      "install_commands": {
+        "git": "git clone --depth 1 https://github.com/Ydalgo/ncl.git"
+      },
+      "skill_summary": "Comprensión lingüística ligera en español orientada a hardware modesto.",
+      "tutorial_steps": [
+        {
+          "title": "Clonar NCL",
+          "command": "git clone --depth 1 https://github.com/Ydalgo/ncl.git",
+          "note": "Descarga el repositorio oficial de NCL."
+        },
+        {
+          "title": "Ejecutar ejemplos",
+          "command": "cd ncl && ls",
+          "note": "Sigue las instrucciones de su README para probar el núcleo."
+        }
+      ],
+      "tips": [
+        "Ideal cuando necesitas analizar texto en español sin GPU ni dependencia de APIs externas."
+      ],
+      "usage_examples": [
+        "Prueba NCL para interpretar órdenes sencillas en español en un equipo de bajos recursos."
+      ],
+      "tags": ["ydalgo", "nlp", "spanish", "offline", "low-resource"]
+    },
+    {
+      "id": "ydalgo-koboldcpp-ide",
+      "name": "KoboldCpp-IDE",
+      "module": "ydalgo",
+      "kind": "skill",
+      "priority": "media",
+      "pinned_version": "1.0.0",
+      "featured": true,
+      "rating": 4.6,
+      "rating_label": "App propia Ydalgo",
+      "license": "Revisar repo",
+      "license_note": "Consulta el archivo LICENSE en el repositorio oficial de GitHub.",
+      "description": "Mejora interactiva para el uso de KoboldCpp orientada a trabajar con modelos locales de forma cómoda.",
+      "source_url": "https://github.com/Ydalgo/KoboldCpp-IDE",
+      "offline": true,
+      "requires_consent": false,
+      "privacy_warning": null,
+      "maintenance_note": "Aplicación oficial del ecosistema Ydalgo.",
+      "supported_agents": ["opencode", "antigravity", "claude-code", "codex", "generic"],
+      "context_impact": "bajo",
+      "origin_format": "universal",
+      "external_deps": ["Node.js / navegador", "KoboldCpp", "Git"],
+      "vibecoding_integration": "Facilita experimentar con LLMs locales mediante una interfaz interactiva.",
+      "verify_command": null,
+      "install_commands": {
+        "git": "git clone --depth 1 https://github.com/Ydalgo/KoboldCpp-IDE.git"
+      },
+      "skill_summary": "Interfaz interactiva para aprovechar KoboldCpp con modelos locales.",
+      "tutorial_steps": [
+        {
+          "title": "Clonar KoboldCpp-IDE",
+          "command": "git clone --depth 1 https://github.com/Ydalgo/KoboldCpp-IDE.git",
+          "note": "Descarga la herramienta interactiva."
+        },
+        {
+          "title": "Conectar con tu instancia local de KoboldCpp",
+          "command": "cd KoboldCpp-IDE && ls",
+          "note": "Sigue el README para enlazarlo con tu servidor KoboldCpp local."
+        }
+      ],
+      "tips": [
+        "Ten KoboldCpp ejecutándose en local antes de abrir la interfaz."
+      ],
+      "usage_examples": [
+        "Abre KoboldCpp-IDE para trabajar con un modelo GGUF local sin conexión."
+      ],
+      "tags": ["ydalgo", "koboldcpp", "local-ai", "javascript"]
+    }
+  ]
+}

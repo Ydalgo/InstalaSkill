@@ -1,0 +1,85 @@
+{
+  "schema": "ati-profiles/v1",
+  "version": "1.0.0",
+  "profiles": [
+    {
+      "id": "ydalgo-suite",
+      "name": "★ Suite Ydalgo (Apps oficiales)",
+      "description": "Todas las aplicaciones propias de github.com/Ydalgo: seguridad, ahorro de tokens, IA offline, OCR, ingeniería normativa y optimización.",
+      "tools": [
+        "ydalgo-antifugas",
+        "ydalgo-guarda-tokens",
+        "ydalgo-norma",
+        "ydalgo-github-token-manager",
+        "ydalgo-guarida",
+        "ydalgo-open-ocreader",
+        "ydalgo-optimizerso",
+        "ydalgo-ncl",
+        "ydalgo-koboldcpp-ide"
+      ],
+      "recommended_for": ["ecosistema Ydalgo", "vibecoding", "IA local privada"]
+    },
+    {
+      "id": "starter",
+      "name": "Inicio recomendado (noveles)",
+      "description": "Conjunto seguro y 100% offline para empezar sin complicar el contexto: diseño UI, seguridad básica, navegador y calidad.",
+      "tools": ["impeccable", "ui-ux-pro-max", "trail-of-bits-skills", "playwright-cli", "semgrep", "gitleaks"],
+      "recommended_for": ["proyectos nuevos", "usuarios noveles", "uso general"]
+    },
+    {
+      "id": "gui-web",
+      "name": "Proyectos con interfaz gráfica / Web",
+      "description": "Diseño visual, sistemas UI, accesibilidad WCAG y verificación real en navegador.",
+      "tools": ["impeccable", "ui-ux-pro-max", "playwright-cli", "axe-core"],
+      "recommended_for": ["frontend", "apps web", "dashboards", "GUI"]
+    },
+    {
+      "id": "guarida",
+      "name": "GuarIdA (Seguridad de agentes y MCP)",
+      "description": "Auditoría defensiva de agentes, análisis MCP, permisos y aislamiento. Incluye Snyk Agent Scan con aviso explícito de privacidad.",
+      "tools": ["trail-of-bits-skills", "snyk-agent-scan", "semgrep", "gitleaks", "trivy"],
+      "recommended_for": ["agentes IA", "servidores MCP", "evaluación de permisos"]
+    },
+    {
+      "id": "norma",
+      "name": "NORMA (Calidad, trazabilidad y evidencias)",
+      "description": "Verificación estática, calidad de código, SBOM, vulnerabilidades de dependencias y pruebas de mutación.",
+      "tools": ["semgrep", "ruff", "osv-scanner", "syft", "stryker", "sonarqube"],
+      "recommended_for": ["gobernanza", "cumplimiento", "auditoría verificable"]
+    },
+    {
+      "id": "github-token-manager",
+      "name": "GitHub Token Manager (Credenciales y secretos)",
+      "description": "Prevención de fugas de tokens, análisis estático de seguridad y auditoría de dependencias.",
+      "tools": ["gitleaks", "semgrep", "trivy", "osv-scanner"],
+      "recommended_for": ["gestión de credenciales", "tokens", "APIs seguras"]
+    },
+    {
+      "id": "guarda-tokens",
+      "name": "Guarda-Tokens (Seguridad y eficiencia Python)",
+      "description": "Controles de exposición de credenciales, calidad Python y revisión de dependencias.",
+      "tools": ["gitleaks", "semgrep", "ruff", "osv-scanner"],
+      "recommended_for": ["Python", "CLI", "protección de secretos"]
+    },
+    {
+      "id": "full-core",
+      "name": "Selección inicial completa (12 herramientas)",
+      "description": "El conjunto inicial recomendado completo. Solicita confirmación explícita para herramientas con envío de metadatos (Snyk Agent Scan).",
+      "tools": [
+        "impeccable",
+        "ui-ux-pro-max",
+        "trail-of-bits-skills",
+        "playwright-cli",
+        "semgrep",
+        "trivy",
+        "osv-scanner",
+        "snyk-agent-scan",
+        "gitleaks",
+        "axe-core",
+        "syft",
+        "stryker"
+      ],
+      "recommended_for": ["estaciones de trabajo completas", "equipos de auditoría"]
+    }
+  ]
+}

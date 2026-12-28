@@ -1,0 +1,80 @@
+{
+  "schema": "ati-sources/v1",
+  "version": "1.0.0",
+  "official_repo": "https://github.com/Ydalgo/InstalaSkill",
+  "remote_catalog_url": "https://raw.githubusercontent.com/Ydalgo/InstalaSkill/main/catalog/tools.json",
+  "sources": [
+    {
+      "id": "instalaskill-official",
+      "name": "InstalaSkill (catálogo oficial)",
+      "url": "https://github.com/Ydalgo/InstalaSkill",
+      "catalog_url": "https://raw.githubusercontent.com/Ydalgo/InstalaSkill/main/catalog/tools.json",
+      "trust_level": "oficial",
+      "focus": "Catálogo verificado y mantenido para iua (OpenCode, Antigravity, Claude Code, Codex).",
+      "enabled": true
+    },
+    {
+      "id": "anthropics-skills",
+      "name": "Anthropic Skills",
+      "url": "https://github.com/anthropics/skills",
+      "catalog_url": null,
+      "trust_level": "alta",
+      "focus": "Estándar de skills SKILL.md de referencia para Claude Code y agentes compatibles.",
+      "enabled": true
+    },
+    {
+      "id": "trailofbits-skills",
+      "name": "Trail of Bits Skills",
+      "url": "https://github.com/trailofbits/skills",
+      "catalog_url": null,
+      "trust_level": "alta",
+      "focus": "Auditoría defensiva de seguridad, análisis de vulnerabilidades y revisión diferencial.",
+      "enabled": true
+    },
+    {
+      "id": "ui-ux-pro-max",
+      "name": "UI UX Pro Max Skill",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "catalog_url": null,
+      "trust_level": "alta",
+      "focus": "Sistemas de diseño, paletas, tipografías y patrones UI para evitar interfaces genéricas.",
+      "enabled": true
+    },
+    {
+      "id": "impeccable-style",
+      "name": "Impeccable",
+      "url": "https://impeccable.style/tutorials/getting-started/",
+      "catalog_url": null,
+      "trust_level": "alta",
+      "focus": "Vocabulario profesional de diseño UI y hooks de revisión incremental.",
+      "enabled": true
+    },
+    {
+      "id": "playwright-cli",
+      "name": "Playwright CLI",
+      "url": "https://playwright.dev/docs/getting-started-cli",
+      "catalog_url": null,
+      "trust_level": "alta",
+      "focus": "Automatización real en navegador con bajo consumo de contexto para vibecoding.",
+      "enabled": true
+    },
+    {
+      "id": "openai-codex-ecosystem",
+      "name": "OpenAI Codex Skills",
+      "url": "https://github.com/openai/codex",
+      "catalog_url": null,
+      "trust_level": "alta",
+      "focus": "Convenciones compartidas .agents/skills/ y AGENTS.md para agentes modernos.",
+      "enabled": true
+    },
+    {
+      "id": "opencode-ecosystem",
+      "name": "OpenCode",
+      "url": "https://github.com/anomalyco/opencode",
+      "catalog_url": null,
+      "trust_level": "alta",
+      "focus": "Flujos y extensiones de agente compatibles con .opencode/skills/ y .agents/skills/.",
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="ati-token" content="__ATI_TOKEN__" />
+    <title>iua — InstalaSkill · Instalador Universal de Capacidades para Agentes</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">iua</div>
+          <div>
+            <h1>InstalaSkill (iua)</h1>
+            <p class="subtitle">Instalador local y verificable para OpenCode, Antigravity, Claude Code y Codex · <a class="tool-link" href="https://github.com/Ydalgo/InstalaSkill" target="_blank" rel="noopener noreferrer">github.com/Ydalgo/InstalaSkill</a></p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span id="sync-badge" class="badge badge-neutral" aria-live="polite">Sincronizando…</span>
+          <span id="audit-badge" class="badge badge-neutral" aria-live="polite">Sin verificar</span>
+          <button id="theme-toggle" type="button" class="btn btn-ghost">Cambiar tema</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <div class="main-column">
+        <section class="panel" aria-labelledby="env-heading">
+          <div class="panel-header">
+            <h2 id="env-heading">Entorno detectado</h2>
+            <button id="refresh-btn" type="button" class="btn btn-ghost btn-sm">Volver a detectar</button>
+          </div>
+          <div id="env-summary" class="env-grid"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="ydalgo-heading">
+          <div class="panel-header">
+            <h2 id="ydalgo-heading">★ Suite Ydalgo — Apps oficiales y tutoriales</h2>
+            <a class="tool-link" href="https://github.com/Ydalgo/" target="_blank" rel="noopener noreferrer">Ver perfil github.com/Ydalgo</a>
+          </div>
+          <p class="hint">Aplicaciones propias siempre incluidas en el catálogo con enlace oficial y tutorial paso a paso para usuarios noveles.</p>
+          <div id="ydalgo-showcase" class="tools-grid"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="profiles-heading">
+          <div class="panel-header">
+            <h2 id="profiles-heading">1. Elige un perfil rápido (opcional)</h2>
+            <span class="hint">Puedes ajustar herramientas manualmente abajo</span>
+          </div>
+          <div id="profiles-grid" class="profiles-grid"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="catalog-heading">
+          <div class="panel-header">
+            <h2 id="catalog-heading">2. Selecciona herramientas y capacidades</h2>
+            <span id="selected-count" class="badge badge-accent">0 seleccionadas</span>
+          </div>
+
+          <div class="filter-bar">
+            <div class="search-wrap">
+              <label for="tool-search" class="sr-only">Buscar herramientas</label>
+              <input
+                id="tool-search"
+                type="search"
+                class="input"
+                placeholder="Buscar por nombre, descripción o etiqueta…"
+              />
+            </div>
+            <div id="module-tabs" class="tabs" role="tablist" aria-label="Filtrar por módulo"></div>
+          </div>
+
+          <div id="tools-grid" class="tools-grid"></div>
+        </section>
+
+        <section id="results-panel" class="panel hidden" aria-labelledby="results-heading" aria-live="polite">
+          <div class="panel-header">
+            <h2 id="results-heading">Resultado y configuración posterior</h2>
+            <span id="result-status-badge" class="badge badge-neutral">Pendiente</span>
+          </div>
+          <div id="results-body" class="results-body"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="sources-heading">
+          <div class="panel-header">
+            <h2 id="sources-heading">Fuentes fiables de skills y vibecoding</h2>
+            <button id="sync-btn" type="button" class="btn btn-ghost btn-sm">Verificar hashes y actualizaciones</button>
+          </div>
+          <div id="sync-summary" class="result-meta"></div>
+          <div id="sources-grid" class="profiles-grid"></div>
+        </section>
+      </div>
+
+      <aside class="side-column" aria-label="Configuración e instalación">
+        <div class="panel sticky-panel">
+          <h2>3. Destino e instalación</h2>
+
+          <div class="field">
+            <label for="scope-select">Ámbito de instalación</label>
+            <select id="scope-select" class="input">
+              <option value="project">Solo este proyecto (recomendado)</option>
+              <option value="global">Global (todos mis proyectos)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="target-input">Carpeta del proyecto</label>
+            <input id="target-input" type="text" class="input" placeholder="Ruta del proyecto" />
+          </div>
+
+          <fieldset class="field">
+            <legend>Agentes destino</legend>
+            <div id="agents-list" class="check-list"></div>
+          </fieldset>
+
+          <label class="toggle-row">
+            <input id="install-binaries-toggle" type="checkbox" checked />
+            <span>Instalar automáticamente los binarios CLI disponibles</span>
+          </label>
+
+          <div id="consent-box" class="consent-box hidden">
+            <p class="consent-title">Aviso de privacidad</p>
+            <p id="consent-text" class="consent-text"></p>
+            <label class="toggle-row">
+              <input id="consent-checkbox" type="checkbox" />
+              <span>Autorizo incluir estas herramientas que transmiten metadatos</span>
+            </label>
+          </div>
+
+          <div id="action-error" class="alert alert-error hidden" role="alert"></div>
+
+          <div class="action-stack">
+            <button id="preview-btn" type="button" class="btn btn-secondary">Simular (vista previa)</button>
+            <button id="install-btn" type="button" class="btn btn-primary">Instalar selección</button>
+            <div class="action-row">
+              <button id="audit-btn" type="button" class="btn btn-ghost btn-sm">Auditar</button>
+              <button id="uninstall-btn" type="button" class="btn btn-danger-ghost btn-sm">Desinstalar</button>
+            </div>
+          </div>
+
+          <p class="security-note">
+            Ejecución 100% local en <code>127.0.0.1</code> con token de sesión. Ninguna auditoría se marca como
+            superada sin evidencias verificables.
+          </p>
+        </div>
+      </aside>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

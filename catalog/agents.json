@@ -1,0 +1,63 @@
+{
+  "schema": "ati-agents/v1",
+  "version": "1.0.0",
+  "canonical_project_dir": ".agents/skills",
+  "canonical_global_dir": "~/.agents/skills",
+  "agents": [
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "detect_commands": ["opencode"],
+      "detect_paths": ["~/.config/opencode", "~/.opencode"],
+      "project_skills_dir": ".opencode/skills",
+      "global_skills_dir": "~/.config/opencode/skills",
+      "config_format": "markdown-skill",
+      "supports_canonical_agents_dir": true,
+      "notes": "Lee .agents/skills/ de forma compatible y dispone de ruta propia .opencode/skills/."
+    },
+    {
+      "id": "antigravity",
+      "name": "Antigravity",
+      "detect_commands": ["agy", "antigravity"],
+      "detect_paths": ["~/.gemini/antigravity", "~/.gemini/config"],
+      "project_skills_dir": ".agents/skills",
+      "global_skills_dir": "~/.gemini/config/skills",
+      "config_format": "markdown-skill",
+      "supports_canonical_agents_dir": true,
+      "notes": "Usa la estructura estándar SKILL.md con frontmatter YAML."
+    },
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "detect_commands": ["claude"],
+      "detect_paths": ["~/.claude"],
+      "project_skills_dir": ".claude/skills",
+      "global_skills_dir": "~/.claude/skills",
+      "config_format": "markdown-skill",
+      "supports_canonical_agents_dir": false,
+      "notes": "Adaptador específico hacia .claude/skills/ generado desde la fuente única .agents/skills/."
+    },
+    {
+      "id": "codex",
+      "name": "Codex",
+      "detect_commands": ["codex"],
+      "detect_paths": ["~/.codex"],
+      "project_skills_dir": ".agents/skills",
+      "global_skills_dir": "~/.codex/skills",
+      "config_format": "markdown-skill",
+      "supports_canonical_agents_dir": true,
+      "notes": "Compatible con el estándar compartido .agents/skills/ y ruta global ~/.codex/skills/."
+    },
+    {
+      "id": "generic",
+      "name": "Agente compatible (.agents estándar)",
+      "detect_commands": [],
+      "detect_paths": [".agents/skills"],
+      "project_skills_dir": ".agents/skills",
+      "global_skills_dir": "~/.agents/skills",
+      "config_format": "markdown-skill",
+      "supports_canonical_agents_dir": true,
+      "notes": "Adaptador universal para agentes futuros que soporten .agents/skills/."
+    }
+  ]
+}
