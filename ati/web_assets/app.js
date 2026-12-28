@@ -8,6 +8,7 @@
     data: null,
     selectedTools: new Set(),
     selectedAgents: new Set(),
+    activeStatusFilter: "all",
     activeModule: "all",
     activeProfile: null,
     searchQuery: "",
@@ -50,16 +51,30 @@
   function renderModuleTabs() {
     const tabs = document.getElementById("module-tabs");
     tabs.replaceChildren();
-    for (const mod of ["all", "pending"].concat(state.data.modules)) {
-      const label = mod === "all" ? "Todos" : mod === "pending" ? "Pendientes" : mod;
-      const btn = el("button", "tab" + (state.activeModule === mod ? " active" : ""), label);
+    const statusFilters = [
+      { id: "all", label: "Todas" },
+      { id: "installed_any", label: "Instaladas y parciales (configurar)" },
+      { id: "pending", label: "Pendientes en algún agente" },
+      { id: "missing", label: "No instaladas" },
+    ];
+    for (const item of statusFilters) {
+      const btn = el("button", "tab" + (state.activeStatusFilter === item.id ? " active" : ""), item.label);
       btn.type = "button";
       btn.addEventListener("click", () => {
-        state.activeModule = mod;
+        state.activeStatusFilter = item.id;
         renderModuleTabs();
         renderTools();
       });
       tabs.appendChild(btn);
+    }
+    const modSelect = document.getElementById("module-select");
+    if (modSelect && modSelect.options.length <= 1) {
+      for (const mod of state.data.modules) {
+        const opt = document.createElement("option");
+        opt.value = mod;
+        opt.textContent = "Módulo: " + mod;
+        modSelect.appendChild(opt);
+      }
     }
   }
 
@@ -70,27 +85,31 @@
     }
     grid.replaceChildren();
     for (const tool of (state.data.tools || []).filter((t) => t.featured)) {
+      const status = R.computeInstallSummary(tool);
       const selected = state.selectedTools.has(tool.id);
-      const card = el("article", "tool-card" + (selected ? " selected" : ""));
+      const card = el("article", "tool-card state-" + status.key + (selected ? " selected" : ""));
       const titleRow = el("div", "tool-title-row");
       titleRow.appendChild(el("span", "tool-name", tool.name));
-      titleRow.appendChild(el("span", "badge badge-accent", Number(tool.rating || 0).toFixed(1) + "/5"));
+      titleRow.appendChild(el("span", status.cls, status.label));
       card.appendChild(titleRow);
+      card.appendChild(el("div", "tool-meta-line", Number(tool.rating || 0).toFixed(1) + "/5 · " + tool.license));
       card.appendChild(el("p", "tool-desc", tool.description));
-      const covRow = R.buildCoverageRow(tool.agent_coverage);
-      if (covRow) {
-        card.appendChild(covRow);
-      }
+      card.appendChild(R.buildCoverageLines(tool));
       if (tool.source_url) {
         card.appendChild(R.buildExternalLink(tool.source_url));
       }
-      if (tool.tutorial_steps && tool.tutorial_steps.length) {
-        const details = el("details", "guide-details");
-        details.appendChild(el("summary", "", "Tutorial rápido"));
-        details.appendChild(R.buildTutorialBox(tool.tutorial_steps, "Pasos iniciales", tool.id));
-        card.appendChild(details);
+      const cfg = R.buildConfigSection(tool, status.hasAny);
+      if (cfg) {
+        card.appendChild(cfg);
       }
-      const btn = el("button", selected ? "btn btn-secondary btn-sm" : "btn btn-primary btn-sm", selected ? "Seleccionada" : "Añadir a la instalación");
+      const actionLabel = selected
+        ? "Seleccionada para instalar"
+        : status.key === "partial"
+          ? "Completar en agentes pendientes"
+          : status.key === "installed"
+            ? "Reinstalar / actualizar"
+            : "Añadir a la instalación";
+      const btn = el("button", selected ? "btn btn-secondary btn-sm" : "btn btn-primary btn-sm", actionLabel);
       btn.type = "button";
       btn.addEventListener("click", () => {
         if (state.selectedTools.has(tool.id)) {
@@ -110,12 +129,20 @@
     grid.replaceChildren();
     const q = state.searchQuery.trim().toLowerCase();
     const filtered = state.data.tools.filter((t) => {
-      if (state.activeModule === "pending") {
+      const summary = R.computeInstallSummary(t);
+      if (state.activeStatusFilter === "installed_any" && !summary.hasAny) {
+        return false;
+      }
+      if (state.activeStatusFilter === "pending") {
         const pend = (t.agent_coverage && t.agent_coverage.pending_in) || [];
         if (!pend.length) {
           return false;
         }
-      } else if (state.activeModule !== "all" && t.module !== state.activeModule) {
+      }
+      if (state.activeStatusFilter === "missing" && summary.hasAny) {
+        return false;
+      }
+      if (state.activeModule !== "all" && t.module !== state.activeModule) {
         return false;
       }
       if (!q) {
@@ -124,7 +151,7 @@
       return [t.id, t.name, t.description, t.module].concat(t.tags || []).join(" ").toLowerCase().includes(q);
     });
     if (!filtered.length) {
-      grid.appendChild(el("p", "hint", "No hay herramientas que coincidan con el filtro actual."));
+      grid.appendChild(el("p", "hint", "No hay herramientas que coincidan con este filtro."));
       return;
     }
     for (const tool of filtered) {
@@ -217,11 +244,6 @@
       if (!preserveSelection) {
         const det = data.agents.filter((a) => a.installed && a.id !== "generic").map((a) => a.id);
         state.selectedAgents = new Set(det.length ? det : ["generic"]);
-        const starter = data.profiles.find((p) => p.id === "starter");
-        if (starter) {
-          state.activeProfile = starter.id;
-          state.selectedTools = new Set(starter.tools);
-        }
       }
       R.updateAuditBadge(data.audit);
       R.renderEnvironment(data);
@@ -244,6 +266,13 @@
     state.searchQuery = e.target.value || "";
     renderTools();
   });
+  const modSelect = document.getElementById("module-select");
+  if (modSelect) {
+    modSelect.addEventListener("change", (e) => {
+      state.activeModule = e.target.value || "all";
+      renderTools();
+    });
+  }
   document.getElementById("refresh-btn").addEventListener("click", () => loadState(true));
   document.getElementById("sync-btn").addEventListener("click", () => runSync());
   document.getElementById("check-updates-btn").addEventListener("click", async () => {
@@ -253,10 +282,7 @@
       const p = collectPayload();
       const data = await apiPost("/api/updates/check", { scope: p.scope, target: p.target, fetch: true });
       const pending = (data.tools && data.tools.outdated_ids) || [];
-      out.textContent =
-        "iua: " + data.self.detail +
-        " | Herramientas/skills por actualizar: " + pending.length +
-        (pending.length ? " (" + pending.join(", ") + ")" : "");
+      out.textContent = "iua: " + data.self.detail + " | Herramientas/skills por actualizar: " + pending.length + (pending.length ? " (" + pending.join(", ") + ")" : "");
     } catch (err) {
       out.textContent = "No se pudo comprobar actualizaciones: " + err.message;
     }
@@ -265,8 +291,7 @@
     const out = document.getElementById("updates-body");
     out.textContent = "Actualizando iua (git pull --ff-only)…";
     try {
-      const data = await apiPost("/api/updates/self", {});
-      out.textContent = data.detail;
+      out.textContent = (await apiPost("/api/updates/self", {})).detail;
     } catch (err) {
       out.textContent = "Error al autoactualizar iua: " + err.message;
     }

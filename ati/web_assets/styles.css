@@ -20,6 +20,20 @@
     box-shadow: inset 0 0 0 1px var(--accent);
   }
 
+  .tool-card.state-installed {
+    background: color-mix(in srgb, var(--ok-bg) 35%, var(--surface));
+  }
+
+  .tool-card.state-partial {
+    background: color-mix(in srgb, var(--warn-bg) 30%, var(--surface));
+  }
+
+  .tool-meta-line {
+    font-size: 0.78rem;
+    color: var(--fg-muted);
+    margin-top: 0.15rem;
+  }
+
   .tool-top {
     display: flex;
     align-items: flex-start;

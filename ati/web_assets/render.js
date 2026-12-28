@@ -3,6 +3,35 @@
 window.IuaRender = (function () {
   const { el, badgeClassForStatus, buildCopyRow, showResults } = window.IuaDom;
 
+  function computeInstallSummary(tool) {
+    const cov = tool.agent_coverage || {};
+    const installedIn = cov.installed_in || [];
+    const pendingIn = cov.pending_in || [];
+    const totalDetected = installedIn.length + pendingIn.length;
+    const hasSkill = installedIn.length > 0;
+    const hasBinary = Boolean(tool.installed_binary);
+    if (hasSkill && pendingIn.length === 0) {
+      return { key: "installed", label: "Instalada", cls: "badge badge-ok", hasAny: true };
+    }
+    if (hasSkill && pendingIn.length > 0) {
+      return {
+        key: "partial",
+        label: "Parcial (" + installedIn.length + "/" + totalDetected + ")",
+        cls: "badge badge-warn",
+        hasAny: true,
+      };
+    }
+    if (hasBinary) {
+      return {
+        key: "partial",
+        label: pendingIn.length ? "CLI listo · skill pendiente" : "CLI instalado",
+        cls: "badge badge-warn",
+        hasAny: true,
+      };
+    }
+    return { key: "missing", label: "No instalada", cls: "badge badge-neutral", hasAny: false };
+  }
+
   function updateAuditBadge(audit) {
     const badge = document.getElementById("audit-badge");
     const status = audit ? audit.status : "unverified";
@@ -21,134 +50,29 @@ window.IuaRender = (function () {
         continue;
       }
       agentsRow.appendChild(
-        el(
-          "span",
-          agent.installed ? "badge badge-ok" : "badge badge-neutral",
-          agent.name + (agent.installed ? " (detectado)" : "")
-        )
+        el("span", agent.installed ? "badge badge-ok" : "badge badge-neutral", agent.name)
       );
     }
     agentsCard.appendChild(agentsRow);
     const mgrCard = el("div", "env-card");
-    mgrCard.appendChild(el("h3", "", "Gestores de paquetes disponibles"));
+    mgrCard.appendChild(el("h3", "", "Gestores disponibles"));
     const mgrRow = el("div", "pill-row");
-    if (data.package_managers.length === 0) {
-      mgrRow.appendChild(el("span", "badge badge-warn", "Ninguno detectado"));
-    } else {
-      for (const mgr of data.package_managers) {
-        mgrRow.appendChild(el("span", "badge badge-accent", mgr));
-      }
+    for (const mgr of data.package_managers.length ? data.package_managers : ["ninguno"]) {
+      mgrRow.appendChild(el("span", "badge badge-accent", mgr));
     }
     mgrCard.appendChild(mgrRow);
     container.appendChild(agentsCard);
     container.appendChild(mgrCard);
     if (data.coverage_summary) {
       const covCard = el("div", "env-card");
-      covCard.appendChild(el("h3", "", "Estado por agente"));
+      covCard.appendChild(el("h3", "", "Resumen de tus instalaciones"));
       const covRow = el("div", "pill-row");
       covRow.appendChild(el("span", "badge badge-ok", "Completas: " + data.coverage_summary.all_installed));
       covRow.appendChild(el("span", "badge badge-warn", "Parciales: " + data.coverage_summary.partial));
-      covRow.appendChild(el("span", "badge badge-neutral", "Pendientes: " + data.coverage_summary.not_installed));
+      covRow.appendChild(el("span", "badge badge-neutral", "Sin instalar: " + data.coverage_summary.not_installed));
       covCard.appendChild(covRow);
       container.appendChild(covCard);
     }
-  }
-
-  function buildTutorialBox(steps, titleText, toolId) {
-    const box = el("div", "guide-step");
-    box.appendChild(el("strong", "", titleText || "Tutorial paso a paso"));
-    for (const step of steps) {
-      box.appendChild(el("div", "result-meta", step.title + " — " + step.note));
-      if (step.command) {
-        box.appendChild(buildCopyRow(step.command, toolId));
-      }
-    }
-    return box;
-  }
-
-  function buildToolDetails(tool) {
-    const hasAny =
-      (tool.tips && tool.tips.length) ||
-      (tool.usage_examples && tool.usage_examples.length) ||
-      (tool.tutorial_steps && tool.tutorial_steps.length) ||
-      (tool.post_install_guide && tool.post_install_guide.length);
-    if (!hasAny) {
-      return null;
-    }
-    const details = el("details", "guide-details");
-    details.appendChild(el("summary", "", "Tutorial, consejos, cómo usarla y configuración posterior"));
-    if (tool.tutorial_steps && tool.tutorial_steps.length) {
-      details.appendChild(buildTutorialBox(tool.tutorial_steps, "Tutorial paso a paso", tool.id));
-    }
-    if (tool.tips && tool.tips.length) {
-      const box = el("div", "guide-step");
-      box.appendChild(el("strong", "", "Consejos"));
-      for (const tip of tool.tips) {
-        box.appendChild(el("div", "result-meta", "• " + tip));
-      }
-      details.appendChild(box);
-    }
-    if (tool.usage_examples && tool.usage_examples.length) {
-      const box = el("div", "guide-step");
-      box.appendChild(el("strong", "", "Cómo usarla una vez instalada"));
-      for (const ex of tool.usage_examples) {
-        box.appendChild(el("div", "result-meta", "• " + ex));
-      }
-      details.appendChild(box);
-    }
-    for (const step of tool.post_install_guide || []) {
-      const box = el("div", "guide-step");
-      box.appendChild(el("strong", "", step.title));
-      box.appendChild(el("div", "result-meta", step.note));
-      if (step.command) {
-        box.appendChild(buildCopyRow(step.command, tool.id));
-      }
-      details.appendChild(box);
-    }
-    return details;
-  }
-
-  function buildToolBadges(tool) {
-    const badges = el("div", "pill-row");
-    badges.appendChild(el("span", "badge badge-neutral", tool.module));
-    if (tool.rating && tool.rating > 0) {
-      badges.appendChild(el("span", "badge badge-accent", Number(tool.rating).toFixed(1) + "/5"));
-    }
-    if (tool.license) {
-      badges.appendChild(el("span", "badge badge-neutral", tool.license));
-    }
-    if (tool.origin_format && tool.origin_format !== "universal" && tool.origin_format !== "cli") {
-      badges.appendChild(el("span", "badge badge-accent", "Origen: " + tool.origin_format + " (auto-adaptable)"));
-    }
-    if (tool.installed_binary) {
-      badges.appendChild(el("span", "badge badge-ok", "CLI: " + (tool.binary_version || "ok")));
-    } else if (tool.kind === "cli" && tool.selected_manager) {
-      badges.appendChild(el("span", "badge badge-accent", "Auto con " + tool.selected_manager));
-    } else if (tool.kind === "skill") {
-      badges.appendChild(el("span", "badge badge-neutral", "Skill modular"));
-    } else {
-      badges.appendChild(el("span", "badge badge-warn", "Requiere gestor manual"));
-    }
-    if (!tool.offline) {
-      badges.appendChild(el("span", "badge badge-warn", "Usa red externa"));
-    }
-    return badges;
-  }
-
-  function buildCoverageRow(coverage) {
-    if (!coverage) {
-      return null;
-    }
-    const row = el("div", "pill-row");
-    for (const aid of coverage.installed_in || []) {
-      const cell = (coverage.by_agent || {})[aid] || {};
-      const scopeLabel = cell.scope === "both" ? "proy+global" : cell.scope || "";
-      row.appendChild(el("span", "badge badge-ok", "OK " + aid + (scopeLabel ? " (" + scopeLabel + ")" : "")));
-    }
-    for (const aid of coverage.pending_in || []) {
-      row.appendChild(el("span", "badge badge-warn", "Pendiente: " + aid));
-    }
-    return row.childNodes.length ? row : null;
   }
 
   function buildExternalLink(url) {
@@ -159,8 +83,84 @@ window.IuaRender = (function () {
     return link;
   }
 
+  function buildCoverageLines(tool) {
+    const cov = tool.agent_coverage || {};
+    const installedIn = cov.installed_in || [];
+    const pendingIn = cov.pending_in || [];
+    const box = el("div", "coverage-box");
+    if (installedIn.length) {
+      box.appendChild(el("div", "coverage-line coverage-ok", "Instalada en: " + installedIn.join(", ")));
+    }
+    if (pendingIn.length) {
+      box.appendChild(el("div", "coverage-line coverage-warn", "Falta en: " + pendingIn.join(", ")));
+    }
+    if (tool.installed_binary) {
+      box.appendChild(el("div", "coverage-line coverage-ok", "CLI detectado: " + (tool.binary_version || "ok")));
+    } else if (tool.kind === "cli" && tool.selected_manager) {
+      box.appendChild(el("div", "coverage-line", "Instalable automáticamente con " + tool.selected_manager));
+    }
+    return box;
+  }
+
+  function buildTutorialBox(steps, titleText, toolId) {
+    const box = el("div", "guide-step");
+    box.appendChild(el("strong", "", titleText || "Pasos de configuración"));
+    for (const step of steps) {
+      box.appendChild(el("div", "result-meta", step.title + " — " + step.note));
+      if (step.command) {
+        box.appendChild(buildCopyRow(step.command, toolId));
+      }
+    }
+    return box;
+  }
+
+  function buildConfigSection(tool, isInstalledOrPartial) {
+    const steps = (tool.post_install_guide || []).concat(tool.tutorial_steps || []);
+    const hasTips = tool.tips && tool.tips.length;
+    const hasUsage = tool.usage_examples && tool.usage_examples.length;
+    if (!steps.length && !hasTips && !hasUsage) {
+      return null;
+    }
+    if (isInstalledOrPartial) {
+      const panel = el("div", "config-open");
+      panel.appendChild(el("div", "config-title", "Recursos de configuración (ya detectada)"));
+      if (steps.length) {
+        panel.appendChild(buildTutorialBox(steps.slice(0, 3), "Acciones rápidas", tool.id));
+      }
+      if (hasUsage) {
+        const usage = el("div", "result-meta");
+        usage.textContent = "Uso: " + tool.usage_examples[0];
+        panel.appendChild(usage);
+      }
+      return panel;
+    }
+    const details = el("details", "guide-details");
+    details.appendChild(el("summary", "", "Ver tutorial, requisitos y configuración"));
+    if (steps.length) {
+      details.appendChild(buildTutorialBox(steps, "Comandos de configuración", tool.id));
+    }
+    if (hasTips) {
+      const tipBox = el("div", "guide-step");
+      tipBox.appendChild(el("strong", "", "Consejos"));
+      for (const tip of tool.tips) {
+        tipBox.appendChild(el("div", "result-meta", "• " + tip));
+      }
+      details.appendChild(tipBox);
+    }
+    if (hasUsage) {
+      const usageBox = el("div", "guide-step");
+      usageBox.appendChild(el("strong", "", "Cómo usarla"));
+      for (const ex of tool.usage_examples) {
+        usageBox.appendChild(el("div", "result-meta", "• " + ex));
+      }
+      details.appendChild(usageBox);
+    }
+    return details;
+  }
+
   function buildToolCard(tool, selected, onToggle) {
-    const card = el("article", "tool-card" + (selected ? " selected" : ""));
+    const status = computeInstallSummary(tool);
+    const card = el("article", "tool-card state-" + status.key + (selected ? " selected" : ""));
     const top = el("div", "tool-top");
     const check = document.createElement("input");
     check.type = "checkbox";
@@ -168,40 +168,42 @@ window.IuaRender = (function () {
     check.checked = selected;
     check.id = "tool-chk-" + tool.id;
     check.addEventListener("change", () => onToggle(tool.id, check.checked, card));
+
     const heading = el("div", "tool-heading");
     const titleRow = el("div", "tool-title-row");
     const label = el("label", "tool-name", tool.name);
     label.htmlFor = check.id;
     titleRow.appendChild(label);
-    titleRow.appendChild(el("span", "tool-version", "v" + tool.pinned_version));
+    titleRow.appendChild(el("span", status.cls, status.label));
     heading.appendChild(titleRow);
-    heading.appendChild(buildToolBadges(tool));
+
+    const metaParts = [tool.module, "v" + tool.pinned_version];
+    if (tool.rating && tool.rating > 0) {
+      metaParts.push(Number(tool.rating).toFixed(1) + "/5");
+    }
+    if (tool.license) {
+      metaParts.push(tool.license);
+    }
+    if (!tool.offline) {
+      metaParts.push("usa red externa");
+    }
+    heading.appendChild(el("div", "tool-meta-line", metaParts.join(" · ")));
+
     top.appendChild(check);
     top.appendChild(heading);
     card.appendChild(top);
     card.appendChild(el("p", "tool-desc", tool.description));
-    const covRow = buildCoverageRow(tool.agent_coverage);
-    if (covRow) {
-      card.appendChild(covRow);
-    }
-    if (tool.license_note) {
-      card.appendChild(el("div", "result-meta", "Licencia (" + tool.license + "): " + tool.license_note));
-    }
-    if (tool.external_deps && tool.external_deps.length) {
-      card.appendChild(el("div", "result-meta", "Dependencias externas: " + tool.external_deps.join(", ")));
-    }
+    card.appendChild(buildCoverageLines(tool));
+
     if (tool.source_url) {
       card.appendChild(buildExternalLink(tool.source_url));
     }
     if (tool.privacy_warning) {
       card.appendChild(el("div", "tool-warning", tool.privacy_warning));
     }
-    if (tool.maintenance_note) {
-      card.appendChild(el("div", "tool-note", tool.maintenance_note));
-    }
-    const details = buildToolDetails(tool);
-    if (details) {
-      card.appendChild(details);
+    const configSection = buildConfigSection(tool, status.hasAny);
+    if (configSection) {
+      card.appendChild(configSection);
     }
     return card;
   }
@@ -217,11 +219,7 @@ window.IuaRender = (function () {
       card.appendChild(el("h3", "", src.name + " (" + src.trust_level + ")"));
       card.appendChild(el("p", "profile-desc", src.focus || ""));
       if (src.url) {
-        const link = el("a", "tool-link", src.url);
-        link.href = src.url;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        card.appendChild(link);
+        card.appendChild(buildExternalLink(src.url));
       }
       grid.appendChild(card);
     }
@@ -257,40 +255,25 @@ window.IuaRender = (function () {
       );
       body.appendChild(el("div", "result-meta", "Informe JSON: " + data.report_json));
       body.appendChild(el("div", "result-meta", "Informe Markdown: " + data.report_md));
-      const bList = el("div", "result-list");
-      for (const res of data.binary_results || []) {
-        const row = el("div", "result-item");
-        row.appendChild(el("strong", "", res.tool_id + " — "));
-        row.appendChild(el("span", badgeClassForStatus(res.status), res.status));
-        row.appendChild(el("div", "result-meta", res.detail));
-        if (res.stderr_tail) {
-          row.appendChild(el("div", "result-meta", "stderr: " + res.stderr_tail));
-        }
-        bList.appendChild(row);
-      }
-      body.appendChild(bList);
       for (const [toolId, steps] of Object.entries(data.post_install_guides || {})) {
         if (!steps || !steps.length) {
           continue;
         }
         const card = el("div", "result-item");
         card.appendChild(el("strong", "", toolId));
-        for (const step of steps) {
-          card.appendChild(el("div", "result-meta", step.title + " — " + step.note));
-          if (step.command) {
-            card.appendChild(buildCopyRow(step.command, toolId));
-          }
-        }
+        card.appendChild(buildTutorialBox(steps, "Configuración posterior", toolId));
         body.appendChild(card);
       }
     });
   }
 
   return {
+    computeInstallSummary,
     updateAuditBadge,
     renderEnvironment,
     buildToolCard,
-    buildCoverageRow,
+    buildCoverageLines,
+    buildConfigSection,
     buildExternalLink,
     buildTutorialBox,
     renderSources,

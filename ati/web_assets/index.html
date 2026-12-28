@@ -72,7 +72,7 @@
           </div>
 
           <div class="filter-bar">
-            <div class="search-wrap">
+            <div class="search-row">
               <label for="tool-search" class="sr-only">Buscar herramientas</label>
               <input
                 id="tool-search"
@@ -80,8 +80,12 @@
                 class="input"
                 placeholder="Buscar por nombre, descripción o etiqueta…"
               />
+              <label for="module-select" class="sr-only">Filtrar por módulo</label>
+              <select id="module-select" class="input module-select">
+                <option value="all">Todos los módulos</option>
+              </select>
             </div>
-            <div id="module-tabs" class="tabs" role="tablist" aria-label="Filtrar por módulo"></div>
+            <div id="module-tabs" class="tabs" role="tablist" aria-label="Filtrar por estado de instalación"></div>
           </div>
 
           <div id="tools-grid" class="tools-grid"></div>
