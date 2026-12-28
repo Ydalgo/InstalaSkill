@@ -71,6 +71,16 @@ def _add_ui_and_sync_subparsers(sub: argparse._SubParsersAction) -> None:
     )
     p_st.add_argument("--target", type=Path, default=None)
 
+    p_upg = sub.add_parser("upgrade", help="Autoactualiza iua (git) y/o herramientas instaladas.")
+    p_upg.add_argument("--self", dest="self_update", action="store_true", help="Actualiza iua.")
+    p_upg.add_argument("--all", action="store_true", help="Actualiza iua y todas las herramientas.")
+    p_upg.add_argument("--check-only", action="store_true", help="Solo comprobar versiones.")
+    p_upg.add_argument("--offline", action="store_true", help="Omitir git fetch remoto.")
+    p_upg.add_argument("--scope", choices=["project", "global"], default="project")
+    p_upg.add_argument("--target", type=Path, default=None)
+    p_upg.add_argument("--agent", action="append", default=[])
+    p_upg.add_argument("--allow-network-tools", action="store_true")
+
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(

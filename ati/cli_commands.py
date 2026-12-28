@@ -22,6 +22,12 @@ from ati.installer import (
 )
 from ati.matrix import build_agent_matrix, format_matrix_text
 from ati.sync import check_catalog_updates, load_trusted_sources
+from ati.updater import (
+    apply_self_update,
+    check_self_update,
+    check_tools_updates,
+    run_unattended_updates,
+)
 from ati.web import serve_web_ui
 from ati.wizard import run_wizard
 
@@ -192,10 +198,36 @@ def cmd_status(catalog: Catalog, args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_upgrade(catalog: Catalog, args: argparse.Namespace) -> int:
+    target = args.target or Path.cwd()
+    if args.check_only:
+        payload = {
+            "self": check_self_update(fetch=not args.offline),
+            "tools": check_tools_updates(catalog, scope=args.scope, target_root=target),
+        }
+        emit_output(payload, as_json=args.json)
+        return 0
+    result: dict[str, Any] = {}
+    if args.self_update or args.all:
+        result["self"] = apply_self_update()
+    if args.all or not args.self_update:
+        agents = _resolve_agents(catalog, args.agent, target)
+        result["tools"] = run_unattended_updates(
+            catalog,
+            scope=args.scope,
+            target_root=target,
+            agent_ids=agents,
+            allow_network_tools=args.allow_network_tools,
+        )
+    emit_output(result, as_json=args.json)
+    return 0
+
+
 DISPATCH_TABLE = {
     "list": cmd_list,
     "detect": cmd_detect,
     "status": cmd_status,
+    "upgrade": cmd_upgrade,
     "install": cmd_install,
     "update": cmd_update,
     "uninstall": cmd_uninstall,

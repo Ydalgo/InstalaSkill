@@ -49,23 +49,56 @@ window.IuaDom = (function () {
     return "badge badge-neutral";
   }
 
-  function buildCopyRow(commandText) {
+  function buildCopyRow(commandText, toolId) {
     const row = el("div", "cmd-row");
     row.appendChild(el("code", "", commandText));
-    const copyBtn = el("button", "btn btn-ghost btn-sm", "Copiar");
-    copyBtn.type = "button";
-    copyBtn.addEventListener("click", async () => {
+    const runBtn = el("button", "btn btn-secondary btn-sm", "Ejecutar");
+    runBtn.type = "button";
+    runBtn.addEventListener("click", async () => {
+      if (!toolId) {
+        showError("No se pudo identificar la herramienta para ejecutar el comando.");
+        return;
+      }
+      const targetEl = document.getElementById("target-input");
+      const scopeEl = document.getElementById("scope-select");
+      const payload = {
+        tool_id: toolId,
+        command: commandText,
+        target: targetEl ? targetEl.value.trim() : "",
+        scope: scopeEl ? scopeEl.value : "project",
+        elevated: false,
+      };
+      runBtn.disabled = true;
+      runBtn.textContent = "Abriendo…";
       try {
-        await navigator.clipboard.writeText(commandText);
-        copyBtn.textContent = "Copiado";
+        let data = await apiPost("/api/run-step", payload);
+        if (data.status === "needs_elevation") {
+          const ok = window.confirm(data.detail + "\n\nComando: " + commandText);
+          if (!ok) {
+            runBtn.textContent = "Ejecutar";
+            return;
+          }
+          payload.elevated = true;
+          data = await apiPost("/api/run-step", payload);
+        }
+        if (data.status === "launched") {
+          runBtn.textContent = "Abierta";
+          showError("");
+        } else {
+          runBtn.textContent = "Ejecutar";
+          showError(data.detail || "No se pudo ejecutar el comando.");
+        }
         window.setTimeout(() => {
-          copyBtn.textContent = "Copiar";
-        }, 1200);
-      } catch (_err) {
-        copyBtn.textContent = "Manual";
+          runBtn.textContent = "Ejecutar";
+        }, 1800);
+      } catch (err) {
+        runBtn.textContent = "Ejecutar";
+        showError(err.message);
+      } finally {
+        runBtn.disabled = false;
       }
     });
-    row.appendChild(copyBtn);
+    row.appendChild(runBtn);
     return row;
   }
 

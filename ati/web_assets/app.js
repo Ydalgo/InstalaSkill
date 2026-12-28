@@ -87,7 +87,7 @@
       if (tool.tutorial_steps && tool.tutorial_steps.length) {
         const details = el("details", "guide-details");
         details.appendChild(el("summary", "", "Tutorial rápido"));
-        details.appendChild(R.buildTutorialBox(tool.tutorial_steps, "Pasos iniciales"));
+        details.appendChild(R.buildTutorialBox(tool.tutorial_steps, "Pasos iniciales", tool.id));
         card.appendChild(details);
       }
       const btn = el("button", selected ? "btn btn-secondary btn-sm" : "btn btn-primary btn-sm", selected ? "Seleccionada" : "Añadir a la instalación");
@@ -246,6 +246,48 @@
   });
   document.getElementById("refresh-btn").addEventListener("click", () => loadState(true));
   document.getElementById("sync-btn").addEventListener("click", () => runSync());
+  document.getElementById("check-updates-btn").addEventListener("click", async () => {
+    const out = document.getElementById("updates-body");
+    out.textContent = "Comprobando repositorio git y versiones instaladas…";
+    try {
+      const p = collectPayload();
+      const data = await apiPost("/api/updates/check", { scope: p.scope, target: p.target, fetch: true });
+      const pending = (data.tools && data.tools.outdated_ids) || [];
+      out.textContent =
+        "iua: " + data.self.detail +
+        " | Herramientas/skills por actualizar: " + pending.length +
+        (pending.length ? " (" + pending.join(", ") + ")" : "");
+    } catch (err) {
+      out.textContent = "No se pudo comprobar actualizaciones: " + err.message;
+    }
+  });
+  document.getElementById("self-update-btn").addEventListener("click", async () => {
+    const out = document.getElementById("updates-body");
+    out.textContent = "Actualizando iua (git pull --ff-only)…";
+    try {
+      const data = await apiPost("/api/updates/self", {});
+      out.textContent = data.detail;
+    } catch (err) {
+      out.textContent = "Error al autoactualizar iua: " + err.message;
+    }
+  });
+  document.getElementById("update-all-btn").addEventListener("click", async () => {
+    const out = document.getElementById("updates-body");
+    setBusy(true);
+    out.textContent = "Ejecutando actualización desatendida…";
+    try {
+      const data = await apiPost("/api/updates/all", collectPayload());
+      out.textContent = data.detail;
+      if (data.audit) {
+        R.updateAuditBadge(data.audit);
+      }
+      await loadState(true);
+    } catch (err) {
+      out.textContent = "Error en actualización desatendida: " + err.message;
+    } finally {
+      setBusy(false);
+    }
+  });
   document.getElementById("preview-btn").addEventListener("click", async () => {
     showError("");
     setBusy(true);

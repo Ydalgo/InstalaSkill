@@ -54,13 +54,13 @@ window.IuaRender = (function () {
     }
   }
 
-  function buildTutorialBox(steps, titleText) {
+  function buildTutorialBox(steps, titleText, toolId) {
     const box = el("div", "guide-step");
     box.appendChild(el("strong", "", titleText || "Tutorial paso a paso"));
     for (const step of steps) {
       box.appendChild(el("div", "result-meta", step.title + " — " + step.note));
       if (step.command) {
-        box.appendChild(buildCopyRow(step.command));
+        box.appendChild(buildCopyRow(step.command, toolId));
       }
     }
     return box;
@@ -78,7 +78,7 @@ window.IuaRender = (function () {
     const details = el("details", "guide-details");
     details.appendChild(el("summary", "", "Tutorial, consejos, cómo usarla y configuración posterior"));
     if (tool.tutorial_steps && tool.tutorial_steps.length) {
-      details.appendChild(buildTutorialBox(tool.tutorial_steps, "Tutorial paso a paso"));
+      details.appendChild(buildTutorialBox(tool.tutorial_steps, "Tutorial paso a paso", tool.id));
     }
     if (tool.tips && tool.tips.length) {
       const box = el("div", "guide-step");
@@ -92,7 +92,7 @@ window.IuaRender = (function () {
       const box = el("div", "guide-step");
       box.appendChild(el("strong", "", "Cómo usarla una vez instalada"));
       for (const ex of tool.usage_examples) {
-        box.appendChild(buildCopyRow(ex));
+        box.appendChild(el("div", "result-meta", "• " + ex));
       }
       details.appendChild(box);
     }
@@ -101,7 +101,7 @@ window.IuaRender = (function () {
       box.appendChild(el("strong", "", step.title));
       box.appendChild(el("div", "result-meta", step.note));
       if (step.command) {
-        box.appendChild(buildCopyRow(step.command));
+        box.appendChild(buildCopyRow(step.command, tool.id));
       }
       details.appendChild(box);
     }
@@ -278,7 +278,7 @@ window.IuaRender = (function () {
         for (const step of steps) {
           card.appendChild(el("div", "result-meta", step.title + " — " + step.note));
           if (step.command) {
-            card.appendChild(buildCopyRow(step.command));
+            card.appendChild(buildCopyRow(step.command, toolId));
           }
         }
         body.appendChild(card);

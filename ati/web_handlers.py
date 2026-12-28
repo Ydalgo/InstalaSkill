@@ -20,7 +20,14 @@ from ati.executor import (
 from ati.guides import build_post_install_guide
 from ati.installer import apply_install_plan, build_install_plan, state_dir_for, uninstall_tools
 from ati.matrix import build_agent_matrix
+from ati.runner import launch_step_in_console
 from ati.sync import check_catalog_updates, load_trusted_sources
+from ati.updater import (
+    apply_self_update,
+    check_self_update,
+    check_tools_updates,
+    run_unattended_updates,
+)
 
 
 def _serialize_tool(
@@ -245,10 +252,55 @@ def handle_uninstall(
     return HTTPStatus.OK, result
 
 
+def handle_updates_check(
+    catalog: Catalog, body: dict[str, Any], scope: str, target: Path, home: Path | None
+) -> tuple[int, dict[str, Any]]:
+    self_info = check_self_update(fetch=bool(body.get("fetch", True)))
+    tools_info = check_tools_updates(catalog, scope=scope, target_root=target, home=home)
+    return HTTPStatus.OK, {"self": self_info, "tools": tools_info}
+
+
+def handle_updates_self(
+    _catalog: Catalog, _body: dict[str, Any], _scope: str, _target: Path, _home: Path | None
+) -> tuple[int, dict[str, Any]]:
+    return HTTPStatus.OK, apply_self_update()
+
+
+def handle_updates_all(
+    catalog: Catalog, body: dict[str, Any], scope: str, target: Path, home: Path | None
+) -> tuple[int, dict[str, Any]]:
+    agent_ids = [str(a) for a in body.get("agent_ids", [])] or ["generic"]
+    result = run_unattended_updates(
+        catalog,
+        scope=scope,
+        target_root=target,
+        agent_ids=agent_ids,
+        home=home,
+        allow_network_tools=bool(body.get("allow_network_tools", False)),
+    )
+    return HTTPStatus.OK, result
+
+
+def handle_run_step(
+    catalog: Catalog, body: dict[str, Any], _scope: str, target: Path, _home: Path | None
+) -> tuple[int, dict[str, Any]]:
+    return launch_step_in_console(
+        catalog,
+        tool_id=str(body.get("tool_id", "")).strip(),
+        command=str(body.get("command", "")),
+        target_root=target,
+        elevated=bool(body.get("elevated", False)),
+    )
+
+
 POST_ROUTES = {
     "/api/plan": handle_plan,
     "/api/install": handle_install,
     "/api/audit": handle_audit,
     "/api/sync": handle_sync,
     "/api/uninstall": handle_uninstall,
+    "/api/run-step": handle_run_step,
+    "/api/updates/check": handle_updates_check,
+    "/api/updates/self": handle_updates_self,
+    "/api/updates/all": handle_updates_all,
 }
